@@ -27,11 +27,11 @@ export const publicRoutes = [
 // architecture combines an old article, the target opens the corresponding
 // article section inside its concise topic hub.
 export const publicRedirects = [
-  ["/cabinets/", "/"], ["/cabinets.html", "/"], ["/cabinet-catalog.html", "/"],
-  ["/cabinet-malibu.html", "/"], ["/cabinet-monterey.html", "/"], ["/cabinet-newport.html", "/"],
-  ["/cabinet-catalina.html", "/"], ["/cabinet-laguna.html", "/"], ["/cabinet-jersey.html", "/"],
-  ["/cabinets/malibu/", "/"], ["/cabinets/monterey/", "/"], ["/cabinets/newport/", "/"],
-  ["/cabinets/catalina/", "/"], ["/cabinets/laguna/", "/"], ["/cabinets/jersey/", "/"],
+  ["/cabinets/", "/cabinet-specifications/"], ["/cabinets.html", "/cabinet-specifications/"], ["/cabinet-catalog.html", "/cabinet-specifications/"],
+  ["/cabinet-malibu.html", "/404.html", 410], ["/cabinet-monterey.html", "/404.html", 410], ["/cabinet-newport.html", "/404.html", 410],
+  ["/cabinet-catalina.html", "/404.html", 410], ["/cabinet-laguna.html", "/404.html", 410], ["/cabinet-jersey.html", "/404.html", 410],
+  ["/cabinets/malibu/", "/404.html", 410], ["/cabinets/monterey/", "/404.html", 410], ["/cabinets/newport/", "/404.html", 410],
+  ["/cabinets/catalina/", "/404.html", 410], ["/cabinets/laguna/", "/404.html", 410], ["/cabinets/jersey/", "/404.html", 410],
   ["/furniture/", "/custom-furniture-packages/"], ["/furniture-packages/", "/custom-furniture-packages/"], ["/furniture.html", "/custom-furniture-packages/"],
   ["/restaurant-franchise-furniture-packages/", "/custom-furniture-packages/#guide-topic-restaurant-furniture"],
   ["/hospitality-furniture-packages/", "/custom-furniture-packages/#guide-topic-hospitality-ffe"],
@@ -64,12 +64,12 @@ export const publicRedirects = [
   ["/guide-quartz-slab-manufacturer.html", "/countertops/"], ["/countertops/quartz-slab-codes/", "/countertops/#countertop-surface-grid"],
   ["/countertops/exotic-quartz-slabs/", "/countertops/#countertop-surface-grid"], ["/countertops/natural-quartz-slabs/", "/countertops/#countertop-surface-grid"],
   ["/countertops/grain-quartz-slabs/", "/countertops/#countertop-surface-grid"],
-  ["/blog/", "/countertops/"], ["/blog/index.html", "/countertops/"], ["/blog/how-to-clean-quartz-countertops.html", "/countertops/"],
-  ["/blog/modern-quartz-countertop-designs.html", "/countertops/"], ["/blog/quartz-slab-manufacturer.html", "/countertops/"],
+  ["/blog/", "/project-guides/"], ["/blog/index.html", "/project-guides/"], ["/blog/how-to-clean-quartz-countertops.html", "/project-guides/"],
+  ["/blog/modern-quartz-countertop-designs.html", "/project-guides/"], ["/blog/quartz-slab-manufacturer.html", "/project-guides/"],
   ["/index.html", "/"], ["/landing.html", "/"], ["/faq.html", "/project-faqs/"], ["/projects.html", "/complete-room/"],
   ["/restaurant-project-supply/", "/custom-furniture-packages/"],
   ["/llms-full.txt", "/project-guides/"]
-].map(([from, to]) => ({ from, to }));
+].map(([from, to, status = 301]) => ({ from, to, status }));
 
 export const hostRedirects = [
   { from: "http://www.asinaglobal.com/*", to: "https://asinaglobal.com/:splat" },
