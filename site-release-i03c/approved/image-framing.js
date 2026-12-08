@@ -1,7 +1,7 @@
 // Source-led image polish within approved I-03-C. Let photographic plates grow to show the complete composition.
 export const imageFramingCSS=`
 .i03.ref-c :is(.folio-photo .hero-image,.program-item img,.collection-item img,.room-grid img,.proof-photo img,.evidence-strip img){
- width:100%;height:auto!important;max-height:none!important;aspect-ratio:auto!important;
+ width:100%;height:auto!important;max-height:none!important;
  max-width:min(100%,var(--source-width,100%));object-fit:contain;object-position:50% 50%;
  background:transparent;display:block;margin-inline:auto;
 }

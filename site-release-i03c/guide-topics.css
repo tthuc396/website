@@ -1,0 +1,57 @@
+.i03.ref-c .seo-guide-topic {
+  margin: 0;
+  padding: 20px 8px;
+}
+
+.i03.ref-c .seo-guide-topic h2 {
+  margin: 0 0 8px;
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.25;
+}
+
+.i03.ref-c .seo-guide-topic .seo-guide-article-description {
+  margin: 0;
+}
+
+.i03.ref-c .seo-guide-topic summary {
+  color: var(--ink-soft);
+  cursor: pointer;
+  font-size: 14px;
+  margin-top: 12px;
+  padding: 8px 0;
+}
+
+.i03.ref-c .seo-guide-topic details[open] > div {
+  padding-top: 18px;
+}
+
+.i03.ref-c .seo-guide-page .seo-guide-hero:has(> div:only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.i03.ref-c .landed-cost-inputs {
+  display: grid;
+  gap: 12px 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+  margin: 18px 0;
+}
+
+.i03.ref-c .landed-cost-inputs label {
+  display: grid;
+  gap: 5px;
+  font-size: 14px;
+}
+
+.i03.ref-c .landed-cost-inputs input {
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  padding: 10px;
+  color: var(--ink);
+  background: var(--paper, transparent);
+  border: 1px solid var(--line);
+}
+
+.i03.ref-c .landed-cost-calculator output {
+  font-weight: 600;
+}

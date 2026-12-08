@@ -197,7 +197,7 @@ make('C',{
  risks:'Alternating heading placement needs consistent folio markers; moderately longer than the Catalog refinement.',
  complexity:'Medium · two chapter layouts inside the selected visual system',
  initialFinishLimit:12,initialProductLimit:8,
- hero:d=>selected.hero(d).replace('Volume 01 / Catalog study','Volume 01 / Room & specification'),
+ hero:(d, isPublicSite=false)=>selected.hero(d, isPublicSite).replace('Volume 01 / Catalog study','Volume 01 / Room & specification'),
 },`
 .i03.ref-c{--bg:rgb(239 239 238);--surface:rgb(216 215 211)}
 .i03.ref-c .hero{grid-template-columns:30px .9fr 1.1fr;gap:26px;padding:30px 4vw 24px;min-height:0;align-items:stretch}

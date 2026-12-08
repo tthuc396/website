@@ -1,5 +1,5 @@
 [build]
-  command = "node scripts/netlify-context.mjs"
+  command = "node scripts/bundle-release.mjs && node scripts/netlify-context.mjs"
   publish = "site-release-i03c"
 
 [build.environment]

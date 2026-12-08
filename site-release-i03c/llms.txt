@@ -13,6 +13,7 @@ Use the following current pages as the source for public information. Product se
 - [Cabinet configurations](https://asinaglobal.com/cabinet-configurations/): Quick Book reference; final layouts follow the approved project plan.
 - [Accessories](https://asinaglobal.com/accessories/): Cabinet storage accessories and custom hood-cover references.
 - [Countertops](https://asinaglobal.com/countertops/): Quartz, granite, and laminate surfaces, material comparison, and edge-profile visuals.
+- [Vanity and wardrobe systems](https://asinaglobal.com/vanity-wardrobe/): Vanity cabinet directions and wardrobe and closet storage references.
 - [Complete room](https://asinaglobal.com/complete-room/): Room applications, popular pairings, hardware, and transformations.
 - [Project FAQs](https://asinaglobal.com/project-faqs/): Answers about products and project review.
 
@@ -28,3 +29,23 @@ Use the following current pages as the source for public information. Product se
 - [Project review](https://asinaglobal.com/project-review/): Start a consultation-led project review.
 - [Privacy policy](https://asinaglobal.com/privacy-policy/): Privacy information for project review inquiries.
 - [Google Business Profile](https://maps.app.goo.gl/WsPbwyXMaGTXLbdt5): Asina Global business listing and map details.
+
+## Planning guides
+
+- [Cabinet lead times](https://asinaglobal.com/cabinet-lead-times-builders-import-stock/) — Plan drawings, approvals, production, shipping and site readiness around the project schedule.
+- [How many kitchens fit in a 40-foot container?](https://asinaglobal.com/how-many-kitchens-fit-40ft-container/) — Work from the actual packing list, volume, weight and loading constraints.
+- [Florida commercial cabinet and countertop supply](https://asinaglobal.com/commercial-cabinet-countertop-supply-florida/) — Assemble a common scope before requesting pricing across trades or locations.
+- [How to choose a wholesale cabinet supplier](https://asinaglobal.com/how-to-choose-wholesale-cabinet-supplier/) — Compare specifications, quote exclusions, approvals, QA and the handoff.
+- [Wholesale cabinet supply for dealers](https://asinaglobal.com/wholesale-cabinet-supply-for-dealers/) — Prepare an RFQ for a dealer program with repeatable references and clear receiving responsibilities.
+- [Landed cost calculator for imported cabinets](https://asinaglobal.com/landed-cost-imported-cabinets/) — Enter project costs, compare total and per-unit estimates, and review omissions with the parties responsible for each charge.
+- [Orlando commercial project supply](https://asinaglobal.com/orlando-commercial-project-supply/) — Coordinate casework, counters, trades and delivery around a named receiving point.
+- [Import vs. domestic cabinet costs](https://asinaglobal.com/import-vs-domestic-cabinets-cost/) — Compare equivalent quotes at the same delivery point and review tariff considerations.
+- [Multifamily cabinet and countertop supply in Florida](https://asinaglobal.com/multifamily-cabinet-countertop-supply-florida/) — Prepare unit-type schedules, phase plans, and bid inputs.
+- [Cabinet import shipping responsibility](https://asinaglobal.com/cabinet-import-shipping-responsibility/) — Assign freight, customs, receiving and damage reporting for the agreed handoff.
+- [Pre-shipment quality checks](https://asinaglobal.com/imported-cabinet-quality-qa/) — Document cabinet inspection and packing checks against an approved specification.
+- [Restaurant franchise furniture rollout planning](https://asinaglobal.com/restaurant-franchise-furniture-packages/) — Align mockup approval, quantities, packing and receiving for each location.
+- [Cabinet and countertop RFQ checklist](https://asinaglobal.com/rfq-procurement-resources/) — Gather bid inputs and explain quote assumptions before review.
+
+## Optional
+
+- [Extended reference](https://asinaglobal.com/llms-full.txt): Key catalog facts and guides for project planning.

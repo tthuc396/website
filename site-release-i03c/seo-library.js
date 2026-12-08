@@ -1,4 +1,25 @@
-import {seoPages} from './seo-pages.js';
+import {seoPages as hubPages} from './seo-pages.js';
+import {restoredGuides} from './restored-guides.js';
+import {renderLandedCostCalculator} from './landed-cost.js';
+
+const seoPages = [...hubPages, ...restoredGuides];
+const hubPlanningNotes = {
+  'multi-unit-supply': {
+    id: 'multi-unit-planning-notes',
+    title: 'Define an approval reference for repeat units',
+    text: 'Review one representative room or unit against current drawings and finish selections. Record layout exceptions and receiving phases separately so each release follows the right specification.'
+  },
+  'furniture-packages': {
+    id: 'furniture-planning-notes',
+    title: 'Scope a representative site before repeating a package',
+    text: 'Start with one floor plan and item schedule. Record finishes, quantities, and the differences between locations, then identify the drawing or sample that will be used for approvals.'
+  },
+  'manufacturing-quality': {
+    id: 'process-handoff-notes',
+    title: 'Confirm what happens at each handoff',
+    text: 'Before approving a quote, document who signs off on drawings, checks the sample, reviews packing records, and receives the shipment. Confirm any deadlines or delivery commitments in writing.'
+  }
+};
 
 const categoryOrder = [
   'Start here',
@@ -45,8 +66,9 @@ function guideRow(page, esc, layout='4') {
   const guideArticles = (page.articles || []).filter(article => article.id !== 'about');
   const articleTerms = guideArticles.flatMap(article => [article.visibleTitle, article.description, ...article.keywords]);
   const searchable = [page.title, page.description, page.label, page.category, ...page.keywords, ...articleTerms].join(' ').toLowerCase();
+  const thumbnail = page.image?.replace(/^assets\//, '/assets/');
   return `<li class="seo-guide-row" data-guide-item data-guide-category="${esc(page.category)}" data-search="${esc(searchable)}">
-    ${page.image ? `<a class="seo-guide-row-image" href="${guideHref(page.id, layout)}" tabindex="-1" aria-hidden="true"><img src="${esc(page.image)}" alt="" loading="lazy"></a>` : '<span class="seo-guide-row-image" aria-hidden="true"></span>'}
+    ${thumbnail ? `<a class="seo-guide-row-image" href="${guideHref(page.id, layout)}" tabindex="-1" aria-hidden="true"><img src="${esc(thumbnail)}" alt="" loading="lazy"></a>` : '<span class="seo-guide-row-image" aria-hidden="true"></span>'}
     <a class="seo-guide-row-main" href="${guideHref(page.id, layout)}"><strong>${esc(page.visibleTitle)}</strong><span>${esc(page.description)}</span></a>
     <small>${esc(page.category)}</small><a class="seo-guide-open" href="${guideHref(page.id, layout)}" aria-label="Open ${esc(page.visibleTitle)}">Read guide ↗</a>
   </li>`;
@@ -77,7 +99,7 @@ export function renderGuideIndex(esc) {
     </section>`;
   }).join('');
   return `<section class="seo-guide-index">
-    <header class="seo-guide-index-heading"><div><p class="eyebrow">ASINA GLOBAL / PROJECT GUIDES</p><h1>Project guides, connected to the product journey.</h1><p>Find concise answers about products, project review, and delivery. Learn about the company and founders on <a href="?concept=I-03-C&view=about">Who We Are ↗</a>.</p></div></header>
+    <header class="seo-guide-index-heading"><div><p class="eyebrow">ASINA GLOBAL / PROJECT GUIDES</p><h1>Project guides, connected to the product journey.</h1><p>Find concise answers about products, project review, and delivery. Learn about the company and founders on <a href="?concept=I-03-C&view=about">Who We Are ↗</a>.</p><p>Start with the buyer guide that matches your decision. Use the importer guides to map costs and shipping responsibilities, the cabinet package guides to organize repeat layouts, and the commercial guides to write a scope that trades can price consistently. If you already have a plan, take the cabinet and finish references straight to project review.</p></div></header>
     <div class="seo-guide-tools"><label for="seo-guide-search">Find a guide or topic</label><input id="seo-guide-search" type="search" placeholder="Try “Malibu”, “multifamily”, “quartz codes”, or “shipping”"><p id="seo-guide-count" aria-live="polite">Showing ${seoPages.length} guides</p></div>
     <nav class="seo-guide-category-nav" aria-label="Project guide categories">${categoryOrder.map(category => { const count = seoPages.filter(page => page.category === category).length; return count ? `<a href="#guide-${category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}" data-guide-category-link="${esc(category)}">${esc(category)} <span>${count}</span></a>` : ''; }).join('')}</nav>
     <div class="seo-guide-groups">${groups}</div>
@@ -105,15 +127,16 @@ export function renderWhoWeAre(esc, image) {
     return team.blocks.slice(headingIndex + 1).find(block => block.type === 'paragraph')?.text || '';
   });
   return `<article class="seo-guide-page who-we-are-page" data-article-layout="4" data-editorial-variant="5">
-    <nav class="seo-guide-breadcrumbs" aria-label="Breadcrumb"><a href="?concept=I-03-C&view=home">Overview</a><span> / </span><span>Who We Are</span></nav>
+    <nav class="seo-guide-breadcrumbs" aria-label="Breadcrumb"><a href="?concept=I-03-C&view=home">Home</a><span> / </span><span aria-current="page">Who We Are</span></nav>
     <header class="seo-guide-hero"><div><p class="eyebrow">ASINA GLOBAL / COMPANY</p><h1>Who We Are</h1><p class="seo-guide-deck">${esc(about.description)}</p></div></header>
     <section class="seo-guide-section who-we-are-intro"><header class="seo-guide-section-head"><h2>${esc(team.title)}</h2></header><div class="seo-guide-section-body"><p>${esc(intro?.text || 'Four founders, one accountable project review path.')}</p></div></section>
     <section class="who-we-are-founders" aria-label="Asina Global founders">${people.map((person, index) => `<article><figure>${image(person.image, person.alt, 'seo-guide-inline-image')}<figcaption>${esc(person.caption || person.alt)}</figcaption></figure><div><h2>${esc(founderNames[index] || person.caption || person.alt)}</h2><p>${esc(bios[index] || '')}</p></div></article>`).join('')}</section>
-    <section class="who-we-are-partner"><header><p class="eyebrow">MANUFACTURING PARTNER / VIETNAM</p><h2>Production capability, with one accountable project path.</h2><p>Asina Global works with an established manufacturing partner in Vietnam. The partner operates the facility; Asina Global remains the supplier of record and coordinates project review, approvals, communication, QA, packing, and logistics planning.</p></header><div class="who-we-are-capabilities"><article><h3>From panel to assembled cabinet</h3><p>Panel cutting, edge banding, CNC work, painting and finishing, door production, and assembly.</p></article><article><h3>Reviewed for the approved specification</h3><p>Technical development, sample or mockup review, production QA, packing checks, warehousing, and export logistics support.</p></article></div><div class="who-we-are-process-grid" aria-label="Manufacturing partner process photographs">${processVisuals.map(([src,alt,caption])=>`<figure>${image(src,alt,'who-we-are-process-image')}<figcaption><span>Asina Global’s manufacturing partner</span><strong>${esc(caption)}</strong></figcaption></figure>`).join('')}</div><p class="who-we-are-note">Exact materials, construction, packing, and shipping responsibility are confirmed for each approved project.</p></section>
+    <section class="seo-guide-section"><header class="seo-guide-section-head"><h2>Working with Asina Global in Florida</h2></header><div class="seo-guide-section-body"><p>Asina Global coordinates cabinetry, countertops and custom furniture packages from Longwood, Florida. Builders, designers, dealers and procurement teams can start with a room plan, a schedule or a list of catalog references. The first review identifies the project scope, what the manufacturing partner needs to develop, and which decisions need approval before quoting or production.</p><p>Review the box design, fronts, materials, hardware and finishes against the same drawings. Where a project includes countertops or furniture, clarify how their dimensions and delivery affect the cabinetry. The review also establishes who handles packing, shipping, receiving and installation so each party can plan its work.</p><p><a class="text-link" href="/process/">See the design, quality and packing process ↗</a> · <a class="text-link" href="/project-review/">Start a project review ↗</a></p></div></section><section class="who-we-are-partner"><header><p class="eyebrow">MANUFACTURING PARTNER / VIETNAM</p><h2>Production capability, with one accountable project path.</h2><p>Asina Global works with an established manufacturing partner in Vietnam. The partner operates the facility; Asina Global remains the supplier of record and coordinates project review, approvals, communication, QA, packing, and logistics planning.</p></header><div class="who-we-are-capabilities"><article><h3>From panel to assembled cabinet</h3><p>Panel cutting, edge banding, CNC work, painting and finishing, door production, and assembly.</p></article><article><h3>Reviewed for the approved specification</h3><p>Technical development, sample or mockup review, production QA, packing checks, warehousing, and export logistics support.</p></article></div><div class="who-we-are-process-grid" aria-label="Manufacturing partner process photographs">${processVisuals.map(([src,alt,caption])=>`<figure>${image(src,alt,'who-we-are-process-image')}<figcaption><span>Asina Global’s manufacturing partner</span><strong>${esc(caption)}</strong></figcaption></figure>`).join('')}</div><p class="who-we-are-note">Exact materials, construction, packing, and shipping responsibility are confirmed for each approved project.</p></section>
   </article>`;
 }
 
 function renderBlock(block, esc) {
+  if (block.type === 'link' && /^\/(?!\/)/.test(block.href)) return `<p><a class="text-link" href="${esc(block.href)}">${esc(block.label)} ↗</a></p>`;
   if (block.type === 'heading') return `<h3>${esc(block.text)}</h3>`;
   if (block.type === 'paragraph' || block.type === 'note') return `<p class="${block.type === 'note' ? 'seo-guide-note-block' : ''}">${esc(block.text)}</p>`;
   if (block.type === 'list') {
@@ -134,7 +157,7 @@ function renderBlock(block, esc) {
   return '';
 }
 
-function renderGuideSections(sections, esc, image, pageId, articleId) {
+function renderGuideSections(sections, esc, image, pageId, articleId, standalone = false) {
   const seenCopy = new Set();
   return sections.filter(section => {
     const title = section.title.trim().toLowerCase();
@@ -143,7 +166,8 @@ function renderGuideSections(sections, esc, image, pageId, articleId) {
     return true;
   }).map((section, index) => {
     const displayTitle = section.title.toLowerCase().startsWith('authoritative sources used for import') ? 'Reference sources' : section.title;
-    const heading = displayTitle && displayTitle !== 'Overview' ? `<h3>${esc(displayTitle)}</h3>` : '';
+    const level = standalone ? 'h2' : 'h3';
+    const heading = displayTitle && displayTitle !== 'Overview' ? `<${level}>${esc(displayTitle)}</${level}>` : '';
     const sectionVisuals = (section.visuals || []).filter(visual => !(visual.alt === 'Kim Nguyen' && ['multi-unit-supply','commercial-supply'].includes(pageId)));
     const visuals = sectionVisuals.length ? `<div class="seo-guide-visuals${sectionVisuals.length > 1 ? ' has-multiple' : ''}">${sectionVisuals.map(visual => `<figure>${image(visual.image, visual.alt, 'seo-guide-inline-image')}<figcaption>${esc(visual.caption || visual.alt)}</figcaption></figure>`).join('')}</div>` : '';
     const blocks = section.blocks.filter(block => {
@@ -155,7 +179,8 @@ function renderGuideSections(sections, esc, image, pageId, articleId) {
       }
       return true;
     });
-    return `<section class="seo-guide-section"><header class="seo-guide-section-head">${heading}${section.lead ? `<p class="seo-guide-lead">${esc(section.lead)}</p>` : ''}</header><div class="seo-guide-section-body">${visuals}${blocks.map(block => renderBlock(block, esc)).join('')}</div></section>`;
+    const anchor = section.id || `guide-section-${index + 1}`;
+    return `<section class="seo-guide-section"${standalone ? ` id="${esc(anchor)}"` : ''}><header class="seo-guide-section-head">${heading}${section.lead ? `<p class="seo-guide-lead">${esc(section.lead)}</p>` : ''}</header><div class="seo-guide-section-body">${visuals}${blocks.map(block => renderBlock(block, esc)).join('')}</div></section>`;
   }).join('');
 }
 
@@ -188,10 +213,21 @@ function renderGuideArticle(article, page, esc, image) {
   const summaryImage = article.image && article.image !== page.image
     ? `<figure class="seo-guide-article-thumb">${image(article.image, article.imageAlt, 'seo-guide-article-thumb-image')}</figure>`
     : '';
-  const body = article.id === 'rfq' ? `<div class="seo-guide-rfq">${renderRfqArticleBody(article, esc, image)}</div>` : renderGuideSections(article.sections, esc, image, page.id, article.id);
+  const body = article.id === 'rfq' ? `<div class="seo-guide-rfq">${renderRfqArticleBody(article, esc, image)}</div>` : renderGuideSections(article.sections, esc, image, page.id, article.id, Boolean(page.hub));
   const articleId = `guide-topic-${article.id}`;
   const content = `${sourceHero}${body}`;
+  if (page.hub) return `<section id="${articleId}">${page.calculator ? renderLandedCostCalculator() : ''}${content}</section>`;
   if (page.articles.length === 1) return `<section class="seo-guide-single-topic" id="${articleId}"><h2>${esc(article.visibleTitle)}</h2><p class="seo-guide-lead">${esc(article.description)}</p>${content}</section>`;
+  if (['import-planning', 'commercial-supply', 'multi-unit-supply', 'furniture-packages', 'manufacturing-quality'].includes(page.id)) {
+    const restoredTopic = article.id === 'supplier-guide' ? 'supplier-comparison' : article.id;
+    const guide = restoredGuides.find(item => item.topic === restoredTopic);
+    const overview = article.sections.find(section => section.title === 'Overview');
+    const answer = guide?.lead || overview?.blocks.find(block => block.type === 'paragraph' && !/^(?:Last |Disclosure:|By )/.test(block.text))?.text || article.description;
+    return `<section class="seo-guide-article seo-guide-topic" id="${articleId}">
+      <header><h2>${esc(article.visibleTitle)}</h2><p class="seo-guide-article-description">${esc(answer)}</p>${guide ? `<p><a class="text-link" href="${guide.path}">Read the full guide ↗</a></p>` : ''}</header>
+      <details ${page.openArticleId === article.id ? 'open' : ''}><summary>More about ${esc(article.label)}</summary><div class="seo-guide-article-content">${content}</div></details>
+    </section>`;
+  }
   return `<details class="seo-guide-article" id="${articleId}" ${page.openArticleId === article.id ? 'open' : ''}><summary><span class="seo-guide-article-summary-copy"><small>${esc(article.label)}</small><strong>${esc(article.visibleTitle)}</strong><span class="seo-guide-article-description">${esc(article.description)}</span></span>${summaryImage}<b class="seo-guide-article-toggle" aria-hidden="true"></b></summary><div class="seo-guide-article-content">${content}</div></details>`;
 }
 
@@ -202,8 +238,12 @@ export function renderGuidePage(page, esc, image, layout='4', editorialVariant='
   activeEditorialVariant = editorialVariant;
   if (!page) return renderGuideIndex(esc);
   const displayPage = page.id === 'home' ? {...page, articles:(page.articles || []).filter(article => article.id !== 'about')} : page;
-  const articles = displayPage.articles.map(article => renderGuideArticle(article, displayPage, esc, image)).join('');
-  const sectionLinks = displayPage.articles.map(article => `<a href="#guide-topic-${article.id}">${esc(article.label)} · ${esc(article.visibleTitle)}</a>`).join('');
+  const note = hubPlanningNotes[page.id];
+  const noteSection = note ? `<section class="seo-guide-article seo-guide-topic" id="${note.id}"><header><h2>${esc(note.title)}</h2><p class="seo-guide-article-description">${esc(note.text)}</p></header></section>` : '';
+  const articles = displayPage.articles.map(article => renderGuideArticle(article, displayPage, esc, image)).join('') + noteSection;
+  const sectionLinks = displayPage.hub
+    ? `${displayPage.calculator ? '<a href="#landed-cost-calculator">Calculator</a>' : ''}${displayPage.articles[0].sections.map((section, index) => `<a href="#${esc(section.id || `guide-section-${index + 1}`)}">${esc(section.title)}</a>`).join('')}`
+    : displayPage.articles.map(article => `<a href="#guide-topic-${article.id}">${esc(article.label)} · ${esc(article.visibleTitle)}</a>`).join('') + (note ? `<a href="#${note.id}">${esc(note.title)}</a>` : '');
   const preferred = page.target || catalogTargets[page.category] || catalogTargets['Buyer planning'];
   const related = [];
   const seen = new Set([page.id]);
@@ -216,10 +256,10 @@ export function renderGuidePage(page, esc, image, layout='4', editorialVariant='
     if (related.length >= 6) break;
     if (!seen.has(candidate.id)) { seen.add(candidate.id); related.push({id:candidate.id,label:candidate.label}); }
   }
-  const topicImage = page.image ? image(page.image, page.imageAlt, 'seo-guide-hero-image') : '';
+  const topicImage = page.image ? image(page.image, page.imageAlt, 'seo-guide-hero-image', page.path === '/project-supply-importer-resources/') : '';
   return `<article class="seo-guide-page" data-guide-id="${esc(page.id)}" data-article-layout="${layout}" data-editorial-variant="${layout === '4' ? editorialVariant : '1'}">
-    <nav class="seo-guide-breadcrumbs" aria-label="Breadcrumb"><a href="${guideIndexHref()}">Project guides</a><span> / </span><a href="?concept=I-03-C&view=home">Product journey</a><span> / </span><span>${esc(page.label)}</span></nav>
-    <header class="seo-guide-hero"><div><p class="eyebrow">${esc(page.category)} ${page.serviceType ? `/ ${esc(page.serviceType)}` : ''}</p><h1>${esc(page.visibleTitle)}</h1><p class="seo-guide-deck">${esc(page.lead || page.description)}</p><a class="text-link" href="?concept=I-03-C&view=${preferred[0]}">${esc(preferred[1])} ↗</a></div>${topicImage ? `<figure>${topicImage}<figcaption>${esc(page.imageCaption || page.imageAlt)}</figcaption></figure>` : ''}</header>
+    <nav class="seo-guide-breadcrumbs" aria-label="Breadcrumb"><a href="?concept=I-03-C&view=home">Home</a><span> / </span><a href="${guideIndexHref()}">Project guides</a><span> / </span>${page.hub ? `<a href="${guideHref(page.hub, layout)}">${esc(seoPages.find(item => item.id === page.hub).label)}</a><span> / </span>` : ''}<span aria-current="page">${esc(page.label)}</span></nav>
+    <header class="seo-guide-hero"><div><p class="eyebrow">${esc(page.category)} ${page.serviceType ? `/ ${esc(page.serviceType)}` : ''}</p><h1>${esc(page.visibleTitle)}</h1><p class="seo-guide-deck">${esc(page.lead || page.description)}</p><a class="${page.id==='multi-unit-supply'?'btn seo-guide-primary':'text-link'}" href="?concept=I-03-C&view=${preferred[0]}">${esc(page.id==='multi-unit-supply'?'Start a project review':preferred[1])} ↗</a></div>${topicImage ? `<figure>${topicImage}<figcaption>${esc(page.imageCaption || page.imageAlt)}</figcaption></figure>` : ''}</header>
     <div class="seo-guide-reading-layout">${sectionLinks ? `<aside class="seo-guide-toc"><p class="eyebrow">IN THIS GUIDE</p><nav aria-label="Guide topics">${sectionLinks}</nav><a class="text-link" href="?concept=I-03-C&view=consultation">Start a project review ↗</a></aside>` : ''}<div class="seo-guide-story"><div class="seo-guide-articles">${articles}</div></div></div>
     <section class="seo-guide-related"><div><p class="eyebrow">CONNECTED READING</p><h2>Related project guides</h2></div><nav aria-label="Related guides">${related.map(link => { const target = seoPages.find(candidate => candidate.id === link.id); return `<a href="${guideHref(link.id, layout)}"><span>${esc(target?.category || page.category)}</span><strong>${esc(target?.visibleTitle || link.label)}</strong><small>Open guide ↗</small></a>`; }).join('')}</nav></section>
     <nav class="seo-guide-next-stage" aria-label="Continue to project review"><span class="eyebrow">PUT THIS GUIDE TO WORK</span><a href="?concept=I-03-C&view=consultation"><span><strong>Share the project details with Asina Global.</strong><small>Include this guide, your drawings or cabinet references, destination, quantity, and any questions for review.</small></span><b>Start a project review ↗</b></a></nav>

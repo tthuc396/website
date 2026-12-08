@@ -6210,5 +6210,585 @@
         "width": 555
       }
     ]
+  },
+  "assets/page-048-xref-593-23390c57d1-4f88c38.jpg": {
+    "width": 169,
+    "height": 245,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-252ec2c4294b.webp",
+        "width": 169
+      }
+    ]
+  },
+  "assets/page-048-xref-596-97628a5db2-0c62de5.jpg": {
+    "width": 173,
+    "height": 251,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-dd749c14fb53.webp",
+        "width": 173
+      }
+    ]
+  },
+  "assets/page-048-xref-597-c4c3631c65-9867b28.jpg": {
+    "width": 172,
+    "height": 250,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-e1e338e225d3.webp",
+        "width": 172
+      }
+    ]
+  },
+  "assets/page-048-xref-599-f3736fa62a-0cf4225.jpg": {
+    "width": 202,
+    "height": 293,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-93de7c04264c.webp",
+        "width": 202
+      }
+    ]
+  },
+  "assets/page-048-xref-604-f2ea451cc0-d0152cc.jpg": {
+    "width": 202,
+    "height": 293,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-364dbfe5a72a.webp",
+        "width": 202
+      }
+    ]
+  },
+  "assets/page-048-xref-605-d62ff4f181-0037efb.jpg": {
+    "width": 202,
+    "height": 293,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-fcee7efc18ab.webp",
+        "width": 202
+      }
+    ]
+  },
+  "assets/page-049-xref-606-d0438501a9-b25dc7a.jpg": {
+    "width": 202,
+    "height": 293,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-8143a59af3d0.webp",
+        "width": 202
+      }
+    ]
+  },
+  "assets/page-049-xref-607-8ab4638dce-30fba55.jpg": {
+    "width": 201,
+    "height": 293,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-660a6550e18f.webp",
+        "width": 201
+      }
+    ]
+  },
+  "assets/page-049-xref-608-e3e3b70473-cafc5e4.jpg": {
+    "width": 202,
+    "height": 293,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-792c1572365b.webp",
+        "width": 202
+      }
+    ]
+  },
+  "assets/page-049-xref-609-3d17f5effd-97e3ec3.jpg": {
+    "width": 202,
+    "height": 293,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-6dc61625425d.webp",
+        "width": 202
+      }
+    ]
+  },
+  "assets/page-049-xref-610-bdcef9156d-4ac228f.jpg": {
+    "width": 202,
+    "height": 293,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-aa1b103ddd7d.webp",
+        "width": 202
+      }
+    ]
+  },
+  "assets/page-049-xref-611-d7772dbabe-4733d44.jpg": {
+    "width": 201,
+    "height": 293,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-b33086a18729.webp",
+        "width": 201
+      }
+    ]
+  },
+  "assets/page-050-xref-626-f9164c3252-28023e9.png": {
+    "width": 536,
+    "height": 780,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-601065c883d9.webp",
+        "width": 536
+      }
+    ]
+  },
+  "assets/page-050-xref-632-3e2dc69e15-3334347.png": {
+    "width": 538,
+    "height": 782,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-86fa4226e7ad.webp",
+        "width": 538
+      }
+    ]
+  },
+  "assets/page-050-xref-638-a8803c941f-100ff3f.png": {
+    "width": 536,
+    "height": 780,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-cc9898a233d7.webp",
+        "width": 536
+      }
+    ]
+  },
+  "assets/page-051-xref-645-ee8ed3b83b-33fbb40.png": {
+    "width": 538,
+    "height": 782,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-03a512f57df1.webp",
+        "width": 538
+      }
+    ]
+  },
+  "assets/page-051-xref-648-46ca557720-ebb08cd.png": {
+    "width": 536,
+    "height": 780,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-301c3f5dbd9a.webp",
+        "width": 536
+      }
+    ]
+  },
+  "assets/page-051-xref-651-f2f3c46a28-e4df44b.png": {
+    "width": 536,
+    "height": 778,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-c7f0fec8bbb7.webp",
+        "width": 536
+      }
+    ]
+  },
+  "assets/page-051-xref-655-30ddda3c65-eefbcf6.jpg": {
+    "width": 202,
+    "height": 293,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-4d75fa018c76.webp",
+        "width": 202
+      }
+    ]
+  },
+  "assets/page-051-xref-656-8a9acd0cfd-690c9a0.jpg": {
+    "width": 202,
+    "height": 293,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-c6eea1b94664.webp",
+        "width": 202
+      }
+    ]
+  },
+  "assets/page-051-xref-657-fdaab5ca78-4d5826b.jpg": {
+    "width": 202,
+    "height": 293,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-c2c5ee782d7e.webp",
+        "width": 202
+      }
+    ]
+  },
+  "assets/page-051-xref-658-6241544df9-ee79d54.jpg": {
+    "width": 202,
+    "height": 293,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-3d35cb6a8638.webp",
+        "width": 202
+      }
+    ]
+  },
+  "assets/page-052-xref-661-de055cf237-d661f9b.jpg": {
+    "width": 202,
+    "height": 293,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-3d3242f581ae.webp",
+        "width": 202
+      }
+    ]
+  },
+  "assets/page-052-xref-663-77547d682b-303660b.jpg": {
+    "width": 202,
+    "height": 293,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-489d28cd5a31.webp",
+        "width": 202
+      }
+    ]
+  },
+  "assets/page-052-xref-667-01ec62c027-5aed05f.jpg": {
+    "width": 202,
+    "height": 293,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-4f4d4ba95f6d.webp",
+        "width": 202
+      }
+    ]
+  },
+  "assets/page-054-xref-680-e120a0d6b7-9d4865f.jpg": {
+    "width": 293,
+    "height": 202,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-b3c10b7b696b.webp",
+        "width": 293
+      }
+    ]
+  },
+  "assets/page-054-xref-681-1249e75319-6c5631e.jpg": {
+    "width": 148,
+    "height": 216,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-affa8c75a0ec.webp",
+        "width": 148
+      }
+    ]
+  },
+  "assets/page-055-xref-693-c1e545169e-9b952df.jpg": {
+    "width": 150,
+    "height": 218,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-d4985403d825.webp",
+        "width": 150
+      }
+    ]
+  },
+  "assets/page-055-xref-695-c7237f335b-d0cc86a.jpg": {
+    "width": 152,
+    "height": 220,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-7f62aade976b.webp",
+        "width": 152
+      }
+    ]
+  },
+  "assets/page-056-xref-703-ce63ee90b9-69a7e8e.jpg": {
+    "width": 202,
+    "height": 293,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-c8e5d7dbd8c1.webp",
+        "width": 202
+      }
+    ]
+  },
+  "assets/page-056-xref-704-8a09d96752-7010941.jpg": {
+    "width": 202,
+    "height": 293,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-549349b2e670.webp",
+        "width": 202
+      }
+    ]
+  },
+  "assets/page-057-xref-717-14b1e02f4d-0d67de5.jpg": {
+    "width": 293,
+    "height": 201,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-d9442b3eb015.webp",
+        "width": 293
+      }
+    ]
+  },
+  "assets/page-057-xref-719-78fed53489-8dd6418.jpg": {
+    "width": 293,
+    "height": 201,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-6b64a7241008.webp",
+        "width": 293
+      }
+    ]
+  },
+  "assets/page-057-xref-720-a82b458324-3aa09c2.jpg": {
+    "width": 293,
+    "height": 201,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-8a7c7cf250fd.webp",
+        "width": 293
+      }
+    ]
+  },
+  "assets/page-058-xref-728-eeae6dcef6-abe030e.jpg": {
+    "width": 293,
+    "height": 201,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-f5b9743c8400.webp",
+        "width": 293
+      }
+    ]
+  },
+  "assets/page-058-xref-729-14cf2aa178-e154d39.jpg": {
+    "width": 293,
+    "height": 201,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-9226e35f02b2.webp",
+        "width": 293
+      }
+    ]
+  },
+  "assets/page-058-xref-733-27502a41b3-d22bfb5.jpg": {
+    "width": 293,
+    "height": 201,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-bdac790d5afa.webp",
+        "width": 293
+      }
+    ]
+  },
+  "assets/page-058-xref-734-074dfd5a00-a43be27.jpg": {
+    "width": 293,
+    "height": 201,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-7b32f264911f.webp",
+        "width": 293
+      }
+    ]
+  },
+  "assets/page-058-xref-735-247b3148fb-be4ca08.jpg": {
+    "width": 293,
+    "height": 201,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-388f0a964821.webp",
+        "width": 293
+      }
+    ]
+  },
+  "assets/page-058-xref-736-a706ce4744-e1451a4.jpg": {
+    "width": 293,
+    "height": 201,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-953ede8c1684.webp",
+        "width": 293
+      }
+    ]
+  },
+  "assets/page-058-xref-737-070ada3e29-94748e3.jpg": {
+    "width": 293,
+    "height": 201,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-9d52e9f80d54.webp",
+        "width": 293
+      }
+    ]
+  },
+  "assets/page-059-xref-738-851c3b28df-05fbceb.jpg": {
+    "width": 293,
+    "height": 201,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-62bcbcb4fb3b.webp",
+        "width": 293
+      }
+    ]
+  },
+  "assets/page-059-xref-739-c3cb027d49-8960245.jpg": {
+    "width": 293,
+    "height": 201,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-6fea6158fb0d.webp",
+        "width": 293
+      }
+    ]
+  },
+  "assets/page-059-xref-741-27d265ef5d-72c7281.jpg": {
+    "width": 293,
+    "height": 201,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-5fa5d90b4738.webp",
+        "width": 293
+      }
+    ]
+  },
+  "assets/page-059-xref-749-8ee5bb6550-4f5b0cd.jpg": {
+    "width": 293,
+    "height": 201,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-6aa6ee4ad006.webp",
+        "width": 293
+      }
+    ]
+  },
+  "assets/page-060-xref-752-1c7d269c88-d5b8de2.jpg": {
+    "width": 293,
+    "height": 201,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-31d3e21abc7e.webp",
+        "width": 293
+      }
+    ]
+  },
+  "assets/page-060-xref-754-2121701d37-1159b6f.jpg": {
+    "width": 293,
+    "height": 201,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-0d093fdefc95.webp",
+        "width": 293
+      }
+    ]
+  },
+  "assets/vanity-wardrobe/partner-reference/canavn-closet-reference-02.jpg": {
+    "width": 2400,
+    "height": 1500,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-d72e03efc785.webp",
+        "width": 2400
+      }
+    ]
+  },
+  "assets/vanity-wardrobe/upscaled/page-080-xref-897-8134c16a61.png": {
+    "width": 2160,
+    "height": 2430,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-b6f08de3a5d5.webp",
+        "width": 2160
+      }
+    ]
+  },
+  "assets/vanity-wardrobe/upscaled/page-080-xref-898-5615ff84f4.png": {
+    "width": 2160,
+    "height": 2160,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-6dd4e2d2190e.webp",
+        "width": 2160
+      }
+    ]
+  },
+  "assets/vanity-wardrobe/upscaled/page-081-xref-911-2de983e7ae.png": {
+    "width": 2497,
+    "height": 2160,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-2f3deab50905.webp",
+        "width": 2497
+      }
+    ]
+  },
+  "assets/vanity-wardrobe/upscaled/page-092-xref-1208-1c78accda0.png": {
+    "width": 2160,
+    "height": 3172,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-a771baf16d8e.webp",
+        "width": 2160
+      }
+    ]
+  },
+  "assets/vanity-wardrobe/upscaled/page-092-xref-1209-50111abefd.png": {
+    "width": 2160,
+    "height": 3172,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-ca0317cfd3bb.webp",
+        "width": 2160
+      }
+    ]
+  },
+  "assets/vanity-wardrobe/upscaled/page-095-xref-1296-462b14d39f.png": {
+    "width": 3408,
+    "height": 2160,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-0dbd46a48a44.webp",
+        "width": 3408
+      }
+    ]
+  },
+  "assets/vanity-wardrobe/upscaled/page-095-xref-1297-2add2e7a54.png": {
+    "width": 3240,
+    "height": 2160,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-b359d945e59b.webp",
+        "width": 3240
+      }
+    ]
+  },
+  "assets/vanity-wardrobe/upscaled/page-097-xref-1324-a391edf819.png": {
+    "width": 2868,
+    "height": 2160,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-8ad86a37a2cf.webp",
+        "width": 2868
+      }
+    ]
+  },
+  "assets/vanity-wardrobe/upscaled/page-097-xref-1326-7d0842a90d.png": {
+    "width": 2160,
+    "height": 3577,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-bc9ef0153db1.webp",
+        "width": 2160
+      }
+    ]
+  },
+  "assets/vanity-wardrobe/upscaled/page-097-xref-1329-990ecef3d2.png": {
+    "width": 2160,
+    "height": 3476,
+    "sources": [
+      {
+        "src": "assets/responsive/catalog-9a626c221ec5.webp",
+        "width": 2160
+      }
+    ]
   }
 }
