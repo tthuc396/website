@@ -2,6 +2,7 @@ const lists = (items) => ({ type: 'list', items });
 const paragraph = text => ({ type: 'paragraph', text });
 const link = (href, label) => ({ type: 'link', href, label });
 const references = items => ({ type: 'references', items: items.map(([url, label]) => ({ url, label })) });
+const table = (headings, rows) => ({ type: 'table', rows: [{ header: true, cells: headings }, ...rows.map(cells => ({ cells }))] });
 const section = (title, text, items) => ({
   title,
   blocks: [{ type: 'paragraph', text }, ...(items ? [lists(items)] : [])]
@@ -23,7 +24,17 @@ const entries = [
         'Factory: confirm drawing approval, sample review, production, inspection, and packing milestones.',
         'Release: agree how to log quantities, finishes, revisions, and approvals.'
       ]),
-      section('Plan repeat rooms in phases', 'Use a representative unit to review repeated cabinet layouts. Note handed units and finish exceptions separately. Before splitting releases, ask which units need to arrive together and how cartons and exception items will be identified at receiving.'),
+      {
+        title: 'Plan repeat rooms in phases',
+        blocks: [
+          paragraph('Use a representative unit to review repeated cabinet layouts. Give each phase a target receiving date and an approval owner. Log handed layouts and finish exceptions separately.'),
+          table(['Confirm by', 'Record for each phase'], [
+            ['Before order release', 'Design and finish approvals, quantities, and drawing revision.'],
+            ['Before dispatch', 'Quality sign-off, packing list, carrier booking, and carton labels.'],
+            ['Before receiving', 'Receiving appointment, site readiness, and who checks for shortages.']
+          ])
+        ]
+      },
       section('What to bring to a schedule review', 'Send the destination, target receiving dates, room or unit schedule, drawing revision, and the selections still open. Ask for a timeline with assumptions, dependencies, and phase boundaries before treating any date as a commitment.')
     ]
   },
@@ -36,7 +47,18 @@ const entries = [
     lead: 'Start with packed dimensions and weights for each carton or pallet. The number of kitchens depends on those measurements, the cabinet mix, packaging, and how the carrier can safely load the equipment.',
     sections: [
       section('Collect packed measurements', 'A cabinet’s installed dimensions cannot tell you how it ships. Ask for the external carton or pallet length, width, height, and gross weight. Confirm whether cabinets travel assembled or flat-packed and keep fronts, panels, hardware, and accessories on the list.'),
-      section('Build a first-pass volume check', 'Multiply each package length by width by height using consistent units. Multiply that volume by the quantity of identical packages, then add the rows. Add gross weights in the same way. Compare both totals with the usable space and payload for the specific equipment quoted by the logistics provider.'),
+      {
+        title: 'Build a first-pass volume check',
+        blocks: [
+          paragraph('List each distinct carton or pallet on its own row. Use meters for dimensions and kilograms for weight. Count each shipping package once.'),
+          table(['Packing list input', 'First-pass calculation'], [
+            ['Outside dimensions and quantity', 'Length × width × height × package count = packed volume in m³.'],
+            ['Gross package weight and quantity', 'Gross weight × package count = row weight in kg.'],
+            ['Totals and equipment limits', 'Add each column. Compare volume and weight separately with the usable space and payload confirmed for your equipment.']
+          ]),
+          paragraph('For identical kitchen packages, dividing usable volume by packed volume per kitchen gives a volume-only upper bound. Check gross weight separately, then have the forwarder confirm the actual load plan.')
+        ]
+      },
       section('Ask for a load plan before booking', 'A volume comparison is an early screen. Ask the forwarder to check the door opening, stack limits, pallet footprint, weight distribution, bracing, and unload sequence. Include all cartons needed for each unit so the crew can match received boxes to the unit schedule.', [
         'Mark fragile or non-stackable packages and oversize pieces.',
         'Identify crates sharing the container and confirm handling requirements.',
@@ -84,7 +106,7 @@ const entries = [
     sections: [
       section('Scope one representative order', 'Use a cabinet plan or item schedule with quantities, sizes, finishes, hardware, and revisions. Mark items that are standard to the program and exceptions that need separate approval. Include the destination and the point of contact for receiving.'),
       section('Document what can repeat', 'Keep accepted finishes and samples tied to their catalog references and the approved drawing set. Make substitutions and revisions visible on subsequent orders so the specification can be reviewed before production.'),
-      section('Agree on order and communication roles', 'Set who prepares drawings, approves changes, places releases, updates the customer, and handles shortage or damage questions. Discuss any dealer-specific account or territory terms during project review and record what both parties agree to.'),
+      section('Confirm minimums, stock and order roles', 'Ask whether the quote uses available stock or production to order, which minimum quantities apply by item and release, and how replacement orders are handled. During project review, record the agreed terms and who approves changes, places releases, and handles shortages or damage.'),
       section('Review packing before release', 'Agree on carton labels, room allocations, and how to identify special parts. Ask for the packing list and any project-specific quality records before the order is released so the receiving crew can check what arrived.')
     ]
   },

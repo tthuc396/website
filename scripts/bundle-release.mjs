@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import { build } from "esbuild";
 import { pathToFileURL } from "node:url";
@@ -20,13 +21,31 @@ const result = await build({
 const bundles = new Map(Object.entries(result.metafile.outputs)
   .filter(([, details]) => details.entryPoint)
   .map(([file, details]) => [path.basename(details.entryPoint), "/assets/bundles/" + path.basename(file)]));
+
+const stylesheetPaths = new Map();
+for (const source of ["/base.css", "/assets/fonts.css"]) {
+  const filename = path.basename(source, ".css");
+  let css = await fs.readFile(path.join(root, source.slice(1)), "utf8");
+  if (source === "/assets/fonts.css") {
+    // Both stylesheets are published in /assets/bundles; fonts remain in /assets.
+    css = css.replace(/(url\(\s*["']?)\.\//g, "$1../");
+  }
+  const hash = createHash("sha256").update(css).digest("hex").slice(0, 16);
+  const outputName = `${filename}-${hash}.css`;
+  await fs.writeFile(path.join(output, outputName), css);
+  stylesheetPaths.set(source, "/assets/bundles/" + outputName);
+}
+
 for (const entry of await fs.readdir(root, { withFileTypes: true, recursive: true })) {
-  if (!entry.isFile() || entry.name !== "index.html") continue;
+  if (!entry.isFile() || !entry.name.endsWith(".html")) continue;
   const file = path.join(entry.parentPath, entry.name);
   const original = await fs.readFile(file, "utf8");
   const route = "/" + path.relative(root, entry.parentPath).split(path.sep).join("/") + "/";
   const useStaticPage = staticPaths.has(route) && original.includes('<main id="main-content">');
   const src = bundles.get(useStaticPage ? "static-page.js" : "app.js");
-  const updated = original.replace(/(<script type="module" src=")\/app\.js("><\/script>)/, `$1${src}$2`);
+  const updated = original
+    .replace(/(<script type="module" src=")\/app\.js("><\/script>)/, `$1${src}$2`)
+    .replace(/(<link\b[^>]*\bhref=")(\/base\.css|\/assets\/fonts\.css)(")/g,
+      (_, before, stylesheet, after) => before + stylesheetPaths.get(stylesheet) + after);
   if (updated !== original) await fs.writeFile(file, updated);
 }
