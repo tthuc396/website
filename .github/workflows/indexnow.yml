@@ -22,7 +22,7 @@ jobs:
           const siteOrigin = 'https://asinaglobal.com';
           const host = new URL(siteOrigin).host;
           const main = async () => {
-            const key = fs.readFileSync('indexnow.txt', 'utf8').trim();
+            const key = fs.readFileSync('site-release-i03c/indexnow.txt', 'utf8').trim();
             const sitemap = fs.readFileSync('site-release-i03c/sitemap.xml', 'utf8');
             const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
             urls.push(new URL('/sitemap.xml', siteOrigin).toString());
