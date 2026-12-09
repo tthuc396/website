@@ -240,3 +240,22 @@
   grid-column: 1 / -1;
   max-width: 70ch;
 }
+
+@media (max-width: 767px) {
+  .i03.ref-c #material-comparison .section-heading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .i03.ref-c #material-comparison .section-heading > :is(h2, .section-intro) {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+}
+
+.i03.ref-c :is([data-guide-id="cabinet-lead-times-builders-import-stock"], [data-guide-id="how-many-kitchens-fit-40ft-container"]) .seo-guide-table-wrap table {
+  min-width: 0;
+  table-layout: fixed;
+  overflow-wrap: anywhere;
+}
