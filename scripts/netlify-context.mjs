@@ -42,8 +42,13 @@ await fs.writeFile(path.join(deployRoot, "robots.txt"), "User-agent: *\nAllow: /
 await fs.writeFile(path.join(deployRoot, "sitemap.xml"), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>\n');
 const headersPath = path.join(deployRoot, "_headers");
 let headers = await fs.readFile(headersPath, "utf8");
-if (!/X-Robots-Tag:\s*noindex/i.test(headers)) {
-  headers = headers.replace(/^(\/\*\s*\r?\n)/m, "$1  X-Robots-Tag: noindex, nofollow, noarchive\n");
-}
+const catchAll = /^\/\*[ \t]*\r?\n(?:^[ \t]+[^\r\n]*\r?\n)*/m;
+const previewRobots = "  X-Robots-Tag: noindex, nofollow, noarchive";
+headers = catchAll.test(headers)
+  ? headers.replace(catchAll, (block) => {
+      const withoutRobots = block.replace(/^[ \t]+X-Robots-Tag:[^\r\n]*\r?\n/gim, "");
+      return withoutRobots + previewRobots + "\n";
+    })
+  : "/*\n" + previewRobots + "\n\n" + headers;
 await fs.writeFile(headersPath, headers);
 console.log(`Non-production context (${context}): applied noindex to ${pages.length} HTML files and removed sitemap URLs.`);
