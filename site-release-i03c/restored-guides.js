@@ -1,3 +1,6 @@
+import { marketGuideContent, quartzGuideEntry } from './market-guide-content.js';
+import { normalizeImportEntry } from './import-guide-consolidation.js';
+
 const lists = (items) => ({ type: 'list', items });
 const paragraph = text => ({ type: 'paragraph', text });
 const link = (href, label) => ({ type: 'link', href, label });
@@ -43,7 +46,7 @@ const entries = [
     hub: 'import-planning',
     topic: 'container-economics',
     title: 'How many kitchens fit in a 40ft container?',
-    description: 'Use a packed cabinet schedule to plan a 40-foot container. Check carton dimensions, weight, loading constraints, and phase requirements.',
+    description: 'Estimate how many kitchens fit in a 40ft high-cube container using carton dimensions, weight limits and a worked example. Confirm the load plan with your forwarder.',
     lead: 'Start with packed dimensions and weights for each carton or pallet. The number of kitchens depends on those measurements, the cabinet mix, packaging, and how the carrier can safely load the equipment.',
     sections: [
       section('Collect packed measurements', 'A cabinet’s installed dimensions cannot tell you how it ships. Ask for the external carton or pallet length, width, height, and gross weight. Confirm whether cabinets travel assembled or flat-packed and keep fronts, panels, hardware, and accessories on the list.'),
@@ -87,7 +90,7 @@ const entries = [
     hub: 'commercial-supply',
     topic: 'supplier-comparison',
     title: 'How to choose a wholesale cabinet supplier',
-    description: 'Compare cabinet suppliers using the same drawings, finish schedule, quote boundaries, quality checkpoints, and receiving plan.',
+    description: 'Compare wholesale cabinet suppliers on the same drawings, finish schedule, quote boundaries, quality checkpoints and receiving plan before you approve a package.',
     lead: 'Start with a shared cabinet schedule and a list of responsibilities. Ask each supplier to price the same scope and explain how it handles approvals, quality checks, receiving, and exceptions.',
     sections: [
       section('Match the supply model to the job', 'For a small, urgent job, ask stock suppliers what is available in the exact specification and how replacements are handled. For repeat rooms or custom work, look for drawing review, a sample approval path, package labeling, and a documented phase plan.'),
@@ -115,7 +118,7 @@ const entries = [
     hub: 'import-planning',
     topic: 'landed-cost',
     title: 'Landed cost calculator for imported cabinets',
-    description: 'Add your own quote values, freight, broker estimates, duties, fees, and delivery to compare imported cabinet costs to the same destination.',
+    description: 'Estimate landed cost for imported cabinets. Add product, freight, duties, broker and port fees, and inland delivery in USD to see the total and per-unit average.',
     lead: 'Add the product and every separate charge required to reach the named handoff. Enter your own quote and broker estimates in USD. Confirm customs treatment and final charges with the parties responsible.',
     calculator: true,
     sections: [
@@ -131,7 +134,7 @@ const entries = [
     topic: 'orlando',
     title: 'Commercial cabinet, countertop and furniture supply for Orlando',
     seoTitle: 'Orlando Commercial Cabinets & Countertops',
-    description: 'Plan an Orlando-area commercial project with cabinetry, countertops, and furniture packages, from drawings and scope to site receiving.',
+    description: 'Plan an Orlando-area commercial project with cabinetry, countertops and furniture: site lists, receiving, approvals and quartz countertop planning.',
     lead: 'Start with the site, use, quantities, and category needs. Share which cabinetry, countertops, or furniture items should be reviewed together so the project team can scope the package and the receiving plan.',
     sections: [
       section('Build the room and site list', 'Group similar rooms or sites on one sheet. Capture cabinet runs, surfaces, furniture items, or fixtures required for each group. Mark differences in floor plans, finish schedules, brand requirements, and target opening or turnover dates.'),
@@ -169,7 +172,7 @@ const entries = [
         id: 'tariffs',
         title: 'Tariffs on imported cabinets',
         blocks: [
-          paragraph('Source check: December 7, 2026. Section 232 measures can apply to certain imported kitchen cabinets and vanities. Proclamation 11000, Federal Register document 2026-00327, scheduled the increase for covered cabinets and vanities for January 1, 2027, with exceptions tied to country agreements.'),
+          paragraph('Source check: December 10, 2026. Section 232 measures can apply to certain imported kitchen cabinets and vanities. Proclamation 11000, Federal Register document 2026-00327, scheduled the increase for covered cabinets and vanities for January 1, 2027, with exceptions tied to country agreements.'),
           paragraph('Section 301 is a separate measure. For a specific shipment, confirm the HTS classification, country of origin, expected entry date, and applicable measures with the customs broker before quoting or releasing the order.'),
           references([
             ['https://www.federalregister.gov/d/2026-00327', 'Federal Register document 2026-00327'],
@@ -238,7 +241,7 @@ const entries = [
     hub: 'manufacturing-quality',
     topic: 'imported-quality',
     title: 'Pre-shipment quality checks for imported cabinets',
-    description: 'Prepare a cabinet inspection checklist for approved drawings, finishes, hardware, assembly, packing, labels and documented corrective actions.',
+    description: 'Build a pre-shipment inspection checklist for imported cabinets from approved drawings, finish samples and hardware, with packing checks and documented fixes.',
     lead: 'Use the approved drawings, finish sample and hardware schedule to define the inspection checklist before production. Record discrepancies against the specification and agree who releases the order for packing.',
     related: ['cabinet-import-shipping-responsibility', 'cabinet-lead-times-builders-import-stock'],
     sections: [
@@ -295,7 +298,10 @@ const entries = [
   }
 ];
 
-export const restoredGuides = entries.map(({ slug, hub, topic, title, seoTitle, description, lead, sections, calculator, related = [] }) => ({
+export const restoredGuides = [...entries, quartzGuideEntry]
+  .map(normalizeImportEntry)
+  .map(entry => ({ ...entry, ...marketGuideContent[entry.slug] }))
+  .map(({ slug, hub, topic, title, seoTitle, description, lead, sections, calculator, related = [] }) => ({
   id: slug,
   path: `/${slug}/`,
   label: title,
@@ -314,6 +320,7 @@ export const restoredGuides = entries.map(({ slug, hub, topic, title, seoTitle, 
   hub,
   topic,
   calculator,
+  reviewedDate: '2026-12-10',
   keywords: [],
   related: [hub, ...related].map(id => ({ id })),
   articles: [{ id: topic, visibleTitle: sections[0].title, label: title, description: '', keywords: [], sections }]

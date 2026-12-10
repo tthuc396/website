@@ -1,9 +1,10 @@
 import { restoredGuides } from "./restored-guides.js";
+import { restaurantFurnitureMetadata } from "./market-guide-content.js";
 
 export const siteOrigin = "https://asinaglobal.com";
 
 export const publicRoutes = [
-  { path: "/", view: "home", title: "Florida Cabinetry & Countertops | Asina Global", description: "Explore Asina Global cabinetry, countertops and custom furniture for Florida projects. Compare kitchen, vanity and wardrobe options and start a project review.", index: true },
+  { path: "/", view: "home", title: "Florida Cabinetry & Countertops | Asina Global", description: "Explore cabinetry, countertops and custom furniture for Florida projects. Compare kitchen, vanity and wardrobe options and start a project review.", index: true },
   { path: "/about/", view: "about", title: "About Asina Global | Florida Cabinetry & Countertops", description: "Meet Asina Global’s founders and see how the Florida team coordinates cabinetry, countertop review, production, quality checks, packing and shipping.", index: true },
   { path: "/cabinet-specifications/", view: "technical", title: "Cabinet Box Construction & Specifications | Asina Global", description: "Review cabinet construction, box materials, separate front options, hardware and installation notes. Confirm project specifications during review.", index: true },
   { path: "/door-profiles/", view: "profiles", title: "17 Cabinet Door Profiles | Asina Global", description: "Compare 17 cataloged door-profile references and save a direction for consultation. Confirm finish and configuration suitability during project review.", index: true },
@@ -17,10 +18,10 @@ export const publicRoutes = [
   { path: "/project-guides/", view: "guides", title: "Cabinetry & Countertop Project Guides | Asina Global", description: "Browse cabinet and countertop project guides for builders, designers and procurement teams, including lead times, landed cost and supplier selection.", index: true },
   { path: "/project-review/", view: "consultation", title: "Florida Cabinetry Project Review | Asina Global", description: "Start a project review for cabinetry, countertops or custom furniture in Florida. Share room plans, finish references, project quantities and destination.", index: true },
   { path: "/multi-unit-cabinet-packages/", view: "guide", page: "multi-unit-supply", title: "Multi-Unit Cabinet Supply | Asina Global", description: "Plan Florida cabinet packages for multifamily developments, dealer programs and repeat projects. Review unit layouts, selections and receiving requirements.", index: true },
-  { path: "/custom-furniture-packages/", view: "guide", page: "furniture-packages", title: "Custom Furniture Packages for Projects | Asina Global", description: "Plan custom furniture packages for restaurants, hospitality and repeat locations. Share quantities, room layouts and delivery needs for a project review.", index: true },
+  { path: "/custom-furniture-packages/", view: "guide", page: "furniture-packages", ...restaurantFurnitureMetadata, index: true },
   { path: "/buyer-paths/", view: "guide", page: "commercial-supply", title: "Florida Cabinet & Countertop Supply | Asina Global", description: "Compare cabinetry, countertop and furniture sourcing for Florida commercial projects. Find guidance for mixed scopes, Orlando projects and supplier comparisons.", index: true },
   { path: "/project-supply-importer-resources/", view: "guide", page: "import-planning", title: "Cabinet Import Cost, Timing & Shipping | Asina Global", description: "Plan imported cabinet projects around landed cost, cabinet lead times, packing, shipping responsibilities and the details your team needs to request a quote.", index: true },
-  { path: "/process/", view: "guide", page: "manufacturing-quality", title: "Cabinet Production, QA & Packing | Asina Global", description: "See how Asina Global and its manufacturing partner coordinate design review, sample approval, quality checks, packing and shipping for cabinet projects.", index: true },
+  { path: "/process/", view: "guide", page: "manufacturing-quality", title: "Cabinet Production, QA & Packing | Asina Global", description: "See how the Florida team and its manufacturing partner coordinate design review, sample approval, quality checks, packing and shipping for cabinet projects.", index: true },
   { path: "/privacy-policy/", view: "guide", page: "privacy", title: "Privacy Policy | Asina Global", description: "See how we use contact details and project information to respond to project reviews. Learn how to request correction or deletion of information you submit.", index: true },
   ...restoredGuides.map(({ path, id, title, description }) => ({ path, view: "guide", page: id, title, description, index: true })),
   { path: "/project-review/received/", view: "thank-you", title: "Project Review Received | Asina Global", description: "Your project review request has been received.", index: false }
@@ -31,10 +32,10 @@ export const publicRoutes = [
 // article section inside its concise topic hub.
 export const publicRedirects = [
   ["/cabinets/", "/cabinet-specifications/"], ["/cabinets.html", "/cabinet-specifications/"], ["/cabinet-catalog.html", "/cabinet-specifications/"],
-  ["/cabinet-malibu.html", "/404.html", 410], ["/cabinet-monterey.html", "/404.html", 410], ["/cabinet-newport.html", "/404.html", 410],
-  ["/cabinet-catalina.html", "/404.html", 410], ["/cabinet-laguna.html", "/404.html", 410], ["/cabinet-jersey.html", "/404.html", 410],
-  ["/cabinets/malibu/", "/404.html", 410], ["/cabinets/monterey/", "/404.html", 410], ["/cabinets/newport/", "/404.html", 410],
-  ["/cabinets/catalina/", "/404.html", 410], ["/cabinets/laguna/", "/404.html", 410], ["/cabinets/jersey/", "/404.html", 410],
+  ["/cabinet-malibu.html", "/410.html", 410], ["/cabinet-monterey.html", "/410.html", 410], ["/cabinet-newport.html", "/410.html", 410],
+  ["/cabinet-catalina.html", "/410.html", 410], ["/cabinet-laguna.html", "/410.html", 410], ["/cabinet-jersey.html", "/410.html", 410],
+  ["/cabinets/malibu/", "/410.html", 410], ["/cabinets/monterey/", "/410.html", 410], ["/cabinets/newport/", "/410.html", 410],
+  ["/cabinets/catalina/", "/410.html", 410], ["/cabinets/laguna/", "/410.html", 410], ["/cabinets/jersey/", "/410.html", 410],
   ["/furniture/", "/custom-furniture-packages/"], ["/furniture-packages/", "/custom-furniture-packages/"], ["/furniture.html", "/custom-furniture-packages/"],
   ["/hospitality-furniture-packages/", "/custom-furniture-packages/#guide-topic-hospitality-ffe"],
   ["/hospitality-ffe-furniture-packages-florida/", "/custom-furniture-packages/#guide-topic-hospitality-ffe"],

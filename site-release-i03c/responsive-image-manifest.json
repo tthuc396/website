@@ -450,15 +450,19 @@
     "height": 849,
     "sources": [
       {
-        "src": "assets/responsive/catalog-kitchen-hero-f5c48dff68-480.webp",
+        "src": "assets/responsive/catalog-kitchen-hero-fb9a72e325-480.webp",
         "width": 480
       },
       {
-        "src": "assets/responsive/catalog-kitchen-hero-e52032cd08-840.webp",
+        "src": "assets/responsive/catalog-kitchen-hero-1497367033-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/responsive/catalog-kitchen-hero-6491af0996-840.webp",
         "width": 840
       },
       {
-        "src": "assets/catalog-kitchen-hero.jpg",
+        "src": "assets/responsive/catalog-kitchen-hero-3ed6a132b3-1137.webp",
         "width": 1137
       }
     ]
@@ -2449,20 +2453,50 @@
       }
     ]
   },
+  "assets/page-087-xref-1132-4983a454cc-68a5f0b.jpg": {
+    "width": 828,
+    "height": 1080,
+    "sources": [
+      {
+        "src": "assets/responsive/page-087-xref-1132-4983a454cc-68a5f0b-c72f9196d3-320.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/responsive/page-087-xref-1132-4983a454cc-68a5f0b-39dc70c0f7-480.webp",
+        "width": 480
+      },
+      {
+        "src": "assets/responsive/page-087-xref-1132-4983a454cc-68a5f0b-d443f5d837-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/responsive/page-087-xref-1132-4983a454cc-68a5f0b-fead442beb-828.webp",
+        "width": 828
+      }
+    ]
+  },
   "assets/page-088-xref-1156-2afd41643f-f7b3bbd.jpg": {
     "width": 1121,
     "height": 1462,
     "sources": [
       {
-        "src": "assets/responsive/page-088-xref-1156-2afd41643f-f7-7edc45fd33-480.webp",
+        "src": "assets/responsive/page-088-xref-1156-2afd41643f-f7b3bbd-e0ba6dd4df-320.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/responsive/page-088-xref-1156-2afd41643f-f7b3bbd-605d8272d2-480.webp",
         "width": 480
       },
       {
-        "src": "assets/responsive/page-088-xref-1156-2afd41643f-f7-7e1d82cd25-840.webp",
+        "src": "assets/responsive/page-088-xref-1156-2afd41643f-f7b3bbd-efed3ec639-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/responsive/page-088-xref-1156-2afd41643f-f7b3bbd-2d6528917a-840.webp",
         "width": 840
       },
       {
-        "src": "assets/page-088-xref-1156-2afd41643f-f7b3bbd.jpg",
+        "src": "assets/responsive/page-088-xref-1156-2afd41643f-f7b3bbd-13970a5396-1121.webp",
         "width": 1121
       }
     ]
@@ -2500,15 +2534,19 @@
     "height": 533,
     "sources": [
       {
-        "src": "assets/responsive/contemporary-kitchen-clean-d094d665f5-480.webp",
+        "src": "assets/responsive/contemporary-kitchen-clean-203c470ad7-480.webp",
         "width": 480
       },
       {
-        "src": "assets/responsive/contemporary-kitchen-clean-3adb71f8eb-840.webp",
+        "src": "assets/responsive/contemporary-kitchen-clean-dfa5d9eed6-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/responsive/contemporary-kitchen-clean-3dac1e6b35-840.webp",
         "width": 840
       },
       {
-        "src": "assets/recovered/contemporary-kitchen-clean.png",
+        "src": "assets/responsive/contemporary-kitchen-clean-11c866280b-974.webp",
         "width": 974
       }
     ]
@@ -2706,15 +2744,19 @@
     "height": 1462,
     "sources": [
       {
-        "src": "assets/responsive/program-kitchen-clean-77e323d9b1-480.webp",
+        "src": "assets/responsive/program-kitchen-clean-3044bf8771-480.webp",
         "width": 480
       },
       {
-        "src": "assets/responsive/program-kitchen-clean-b0625194aa-840.webp",
+        "src": "assets/responsive/program-kitchen-clean-77490dcdaf-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/responsive/program-kitchen-clean-587581b48e-840.webp",
         "width": 840
       },
       {
-        "src": "assets/recovered/program-kitchen-clean.png",
+        "src": "assets/responsive/program-kitchen-clean-51bb16d2ba-1121.webp",
         "width": 1121
       }
     ]
@@ -2742,15 +2784,19 @@
     "height": 533,
     "sources": [
       {
-        "src": "assets/responsive/traditional-kitchen-clean-a8d41591d4-480.webp",
+        "src": "assets/responsive/traditional-kitchen-clean-c2817ef30d-480.webp",
         "width": 480
       },
       {
-        "src": "assets/responsive/traditional-kitchen-clean-ceba5bccd4-840.webp",
+        "src": "assets/responsive/traditional-kitchen-clean-9793dd0ca4-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/responsive/traditional-kitchen-clean-c2f4ae71f8-840.webp",
         "width": 840
       },
       {
-        "src": "assets/recovered/traditional-kitchen-clean.png",
+        "src": "assets/responsive/traditional-kitchen-clean-b94be692c5-973.webp",
         "width": 973
       }
     ]
@@ -2760,15 +2806,19 @@
     "height": 534,
     "sources": [
       {
-        "src": "assets/responsive/transitional-kitchen-clean-fff0bf56c7-480.webp",
+        "src": "assets/responsive/transitional-kitchen-clean-b6ff743df1-480.webp",
         "width": 480
       },
       {
-        "src": "assets/responsive/transitional-kitchen-clean-12defb5bcd-840.webp",
+        "src": "assets/responsive/transitional-kitchen-clean-a70bc93cf8-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/responsive/transitional-kitchen-clean-e0c3882000-840.webp",
         "width": 840
       },
       {
-        "src": "assets/recovered/transitional-kitchen-clean.png",
+        "src": "assets/responsive/transitional-kitchen-clean-87d54e8552-974.webp",
         "width": 974
       }
     ]
@@ -6788,6 +6838,24 @@
       {
         "src": "assets/responsive/catalog-9a626c221ec5.webp",
         "width": 2160
+      }
+    ]
+  },
+  "assets/lookbook-embedded/p017-room.svg": {
+    "width": 621,
+    "height": 810,
+    "sources": [
+      {
+        "src": "assets/responsive/lookbook-p017-4817b9000d-320.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/responsive/lookbook-p017-31bf0d996e-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/responsive/lookbook-p017-9bafc38df3-1242.webp",
+        "width": 1242
       }
     ]
   }

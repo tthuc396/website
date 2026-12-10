@@ -1,8 +1,42 @@
 import {seoPages as hubPages} from './seo-pages.js';
 import {restoredGuides} from './restored-guides.js';
 import {renderLandedCostCalculator} from './landed-cost.js';
+import {normalizeMarketHubs} from './market-guide-content.js';
+import {normalizeImportHub} from './import-guide-consolidation.js';
 
-const seoPages = [...hubPages, ...restoredGuides];
+const authoredHubs = new Set(['import-planning', 'commercial-supply', 'multi-unit-supply']);
+const updatedHubs = normalizeMarketHubs(hubPages.map(normalizeImportHub)).map(page => authoredHubs.has(page.id)
+  ? { ...page, author: 'Chuck Tran', reviewedDate: '2026-12-10' }
+  : page);
+const seoPages = [...updatedHubs, ...restoredGuides];
+const relatedPlanning = {
+  'import-planning': ['wholesale-cabinet-supply-for-dealers'],
+  'manufacturing-quality': ['cabinet-import-shipping-responsibility', 'cabinet-lead-times-builders-import-stock', 'how-many-kitchens-fit-40ft-container', 'how-to-choose-wholesale-cabinet-supplier', 'restaurant-franchise-furniture-packages'],
+  'multi-unit-supply': ['cabinet-lead-times-builders-import-stock', 'imported-cabinet-quality-qa', 'how-many-kitchens-fit-40ft-container', 'landed-cost-imported-cabinets', 'restaurant-franchise-furniture-packages'],
+  'furniture-packages': ['orlando-commercial-project-supply', 'cabinet-import-shipping-responsibility', 'how-to-choose-wholesale-cabinet-supplier', 'wholesale-cabinet-supply-for-dealers', 'landed-cost-imported-cabinets'],
+  'cabinet-lead-times-builders-import-stock': ['how-to-choose-wholesale-cabinet-supplier', 'wholesale-cabinet-supply-for-dealers', 'import-vs-domestic-cabinets-cost', 'restaurant-franchise-furniture-packages'],
+  'how-many-kitchens-fit-40ft-container': ['wholesale-cabinet-supply-for-dealers', 'imported-cabinet-quality-qa'],
+  'how-to-choose-wholesale-cabinet-supplier': ['landed-cost-imported-cabinets', 'import-vs-domestic-cabinets-cost'],
+  'wholesale-cabinet-supply-for-dealers': ['orlando-commercial-project-supply', 'how-many-kitchens-fit-40ft-container', 'landed-cost-imported-cabinets', 'imported-cabinet-quality-qa'],
+  'landed-cost-imported-cabinets': ['how-to-choose-wholesale-cabinet-supplier', 'wholesale-cabinet-supply-for-dealers'],
+  'commercial-cabinet-countertop-supply-florida': ['restaurant-franchise-furniture-packages', 'wholesale-cabinet-supply-for-dealers', 'imported-cabinet-quality-qa'],
+  'orlando-commercial-project-supply': ['wholesale-cabinet-supply-for-dealers', 'restaurant-franchise-furniture-packages'],
+  'import-vs-domestic-cabinets-cost': ['wholesale-cabinet-supply-for-dealers', 'how-to-choose-wholesale-cabinet-supplier'],
+  'multifamily-cabinet-countertop-supply-florida': ['imported-cabinet-quality-qa', 'cabinet-import-shipping-responsibility', 'orlando-commercial-project-supply', 'how-many-kitchens-fit-40ft-container', 'landed-cost-imported-cabinets'],
+  'cabinet-import-shipping-responsibility': ['restaurant-franchise-furniture-packages'],
+  'imported-cabinet-quality-qa': ['how-many-kitchens-fit-40ft-container', 'restaurant-franchise-furniture-packages', 'import-vs-domestic-cabinets-cost', 'multifamily-cabinet-countertop-supply-florida'],
+  'restaurant-franchise-furniture-packages': ['quartz-countertops-wholesale-florida', 'cabinet-import-shipping-responsibility', 'multifamily-cabinet-countertop-supply-florida'],
+  'rfq-procurement-resources': ['landed-cost-imported-cabinets', 'orlando-commercial-project-supply', 'restaurant-franchise-furniture-packages', 'quartz-countertops-wholesale-florida']
+};
+const additionalReading = {
+  'multi-unit-supply': [['/how-many-kitchens-fit-40ft-container/', 'Check whether phased units fit the container plan'], ['/landed-cost-imported-cabinets/', 'Estimate landed cost per repeat unit']],
+  'cabinet-lead-times-builders-import-stock': [['/how-many-kitchens-fit-40ft-container/', 'Check the packing plan before booking freight']],
+  'wholesale-cabinet-supply-for-dealers': [['/landed-cost-imported-cabinets/', 'Compare dealer order costs at the same receiving point'], ['/imported-cabinet-quality-qa/', 'Set cabinet quality checkpoints before repeat orders']],
+  'restaurant-franchise-furniture-packages': [['/multifamily-cabinet-countertop-supply-florida/', 'Plan repeat units if the rollout includes housing']],
+  'furniture-packages': [['/quartz-countertops-wholesale-florida/', 'Prepare a quartz quote if the scope includes counters']],
+  'manufacturing-quality': [['/restaurant-franchise-furniture-packages/', 'Apply sample approval and packing checks to franchise locations']],
+  'import-vs-domestic-cabinets-cost': [['/quartz-countertops-wholesale-florida/', 'Price quartz separately when comparing cabinet and surface packages']]
+};
 const hubPlanningNotes = {
   'multi-unit-supply': {
     id: 'multi-unit-planning-notes',
@@ -64,7 +98,7 @@ const catalogTargets = {
 
 function guideRow(page, esc, layout='4') {
   const guideArticles = (page.articles || []).filter(article => article.id !== 'about');
-  const articleTerms = guideArticles.flatMap(article => [article.visibleTitle, article.description, ...article.keywords]);
+  const articleTerms = guideArticles.flatMap(article => [article.visibleTitle, article.description, ...(article.keywords || [])]);
   const searchable = [page.title, page.description, page.label, page.category, ...page.keywords, ...articleTerms].join(' ').toLowerCase();
   const thumbnail = page.image?.replace(/^assets\//, '/assets/');
   return `<li class="seo-guide-row" data-guide-item data-guide-category="${esc(page.category)}" data-search="${esc(searchable)}">
@@ -90,8 +124,9 @@ function renderArticleLayoutPicker(layout, esc, page, editorialVariant='1') {
 }
 
 export function renderGuideIndex(esc) {
+  const listPages = seoPages.filter(page => page.path !== '/');
   const groups = categoryOrder.map(category => {
-    const pages = seoPages.filter(page => page.category === category);
+    const pages = listPages.filter(page => page.category === category);
     if (!pages.length) return '';
     return `<section class="seo-guide-group" id="guide-${category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}">
       <header><h2>${esc(category)}</h2><span>${pages.length} ${pages.length === 1 ? 'page' : 'pages'}</span></header>
@@ -100,8 +135,8 @@ export function renderGuideIndex(esc) {
   }).join('');
   return `<section class="seo-guide-index">
     <header class="seo-guide-index-heading"><div><p class="eyebrow">ASINA GLOBAL / PROJECT GUIDES</p><h1>Project guides, connected to the product journey.</h1><p>Find concise answers about products, project review, and delivery. Learn about the company and founders on <a href="?concept=I-03-C&view=about">Who We Are ↗</a>.</p><p>Start with the buyer guide that matches your decision. Use the importer guides to map costs and shipping responsibilities, the cabinet package guides to organize repeat layouts, and the commercial guides to write a scope that trades can price consistently. If you already have a plan, take the cabinet and finish references straight to project review.</p></div></header>
-    <div class="seo-guide-tools"><label for="seo-guide-search">Find a guide or topic</label><input id="seo-guide-search" type="search" placeholder="Try “Malibu”, “multifamily”, “quartz codes”, or “shipping”"><p id="seo-guide-count" aria-live="polite">Showing ${seoPages.length} guides</p></div>
-    <nav class="seo-guide-category-nav" aria-label="Project guide categories">${categoryOrder.map(category => { const count = seoPages.filter(page => page.category === category).length; return count ? `<a href="#guide-${category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}" data-guide-category-link="${esc(category)}">${esc(category)} <span>${count}</span></a>` : ''; }).join('')}</nav>
+    <div class="seo-guide-tools"><label for="seo-guide-search">Find a guide or topic</label><input id="seo-guide-search" type="search" placeholder="Try “multifamily”, “quartz”, or “shipping”"><p id="seo-guide-count" aria-live="polite">Showing ${listPages.length} guides</p></div>
+    <nav class="seo-guide-category-nav" aria-label="Project guide categories">${categoryOrder.map(category => { const count = listPages.filter(page => page.category === category).length; return count ? `<a href="#guide-${category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}" data-guide-category-link="${esc(category)}">${esc(category)} <span>${count}</span></a>` : ''; }).join('')}</nav>
     <div class="seo-guide-groups">${groups}</div>
     <p class="seo-guide-note">Use these guides to prepare for a project discussion. Product fit, pricing, dimensions, lead time, and shipping responsibility remain project-specific.</p>
     <a class="seo-guide-project-link" href="?concept=I-03-C&view=consultation"><span><strong>Bring a project question into review.</strong><small>Share the scope, room type, destination, and any relevant guide or product references.</small></span><b>Start a project review ↗</b></a>
@@ -130,13 +165,16 @@ export function renderWhoWeAre(esc, image) {
     <nav class="seo-guide-breadcrumbs" aria-label="Breadcrumb"><a href="?concept=I-03-C&view=home">Home</a><span> / </span><span aria-current="page">Who We Are</span></nav>
     <header class="seo-guide-hero"><div><p class="eyebrow">ASINA GLOBAL / COMPANY</p><h1>Who We Are</h1><p class="seo-guide-deck">${esc(about.description)}</p></div></header>
     <section class="seo-guide-section who-we-are-intro"><header class="seo-guide-section-head"><h2>${esc(team.title)}</h2></header><div class="seo-guide-section-body"><p>${esc(intro?.text || 'Four founders, one accountable project review path.')}</p></div></section>
-    <section class="who-we-are-founders" aria-label="Asina Global founders">${people.map((person, index) => `<article><figure>${image(person.image, person.alt, 'seo-guide-inline-image')}<figcaption>${esc(person.caption || person.alt)}</figcaption></figure><div><h2>${esc(founderNames[index] || person.caption || person.alt)}</h2><p>${esc(bios[index] || '')}</p></div></article>`).join('')}</section>
+    <section class="who-we-are-founders" aria-label="Asina Global founders">${people.map((person, index) => { const name = founderNames[index] || person.alt; return `<article id="${esc(name.toLowerCase().replaceAll(' ', '-'))}"><figure>${image(person.image, person.alt, 'seo-guide-inline-image')}<figcaption>${esc(person.caption || person.alt)}</figcaption></figure><div><h2>${esc(name)}</h2><p>${esc(bios[index] || '')}</p></div></article>`; }).join('')}</section>
+    <section class="seo-guide-section"><header class="seo-guide-section-head"><h2>Asina Global LLC in Longwood</h2></header><div class="seo-guide-section-body"><p>Asina Global LLC is a Florida project supplier based in Longwood, serving builders, developers, dealers and commercial procurement teams. The Florida Division of Corporations lists Asina Global LLC as an active Florida limited liability company under document number L26000209604.</p><p><a class="text-link" href="https://search.sunbiz.org/Inquiry/CorporationSearch/ByDocumentNumber">Look up the Florida registration ↗</a> · <a class="text-link" href="https://pcn.us01.procore.com/p/asina-global-llc-longwood">View the Procore supplier profile ↗</a></p></div></section>
     <section class="seo-guide-section"><header class="seo-guide-section-head"><h2>Working with Asina Global in Florida</h2></header><div class="seo-guide-section-body"><p>Asina Global coordinates cabinetry, countertops and custom furniture packages from Longwood, Florida. Builders, designers, dealers and procurement teams can start with a room plan, a schedule or a list of catalog references. The first review identifies the project scope, what the manufacturing partner needs to develop, and which decisions need approval before quoting or production.</p><p>Review the box design, fronts, materials, hardware and finishes against the same drawings. Where a project includes countertops or furniture, clarify how their dimensions and delivery affect the cabinetry. The review also establishes who handles packing, shipping, receiving and installation so each party can plan its work.</p><p><a class="text-link" href="/process/">See the design, quality and packing process ↗</a> · <a class="text-link" href="/project-review/">Start a project review ↗</a></p></div></section><section class="who-we-are-partner"><header><p class="eyebrow">MANUFACTURING PARTNER / VIETNAM</p><h2>Production capability, with one accountable project path.</h2><p>Asina Global works with an established manufacturing partner in Vietnam. The partner operates the facility; Asina Global remains the supplier of record and coordinates project review, approvals, communication, QA, packing, and logistics planning.</p></header><div class="who-we-are-capabilities"><article><h3>From panel to assembled cabinet</h3><p>Panel cutting, edge banding, CNC work, painting and finishing, door production, and assembly.</p></article><article><h3>Reviewed for the approved specification</h3><p>Technical development, sample or mockup review, production QA, packing checks, warehousing, and export logistics support.</p></article></div><div class="who-we-are-process-grid" aria-label="Manufacturing partner process photographs">${processVisuals.map(([src,alt,caption])=>`<figure>${image(src,alt,'who-we-are-process-image')}<figcaption><span>Asina Global’s manufacturing partner</span><strong>${esc(caption)}</strong></figcaption></figure>`).join('')}</div><p class="who-we-are-note">Exact materials, construction, packing, and shipping responsibility are confirmed for each approved project.</p></section>
   </article>`;
 }
 
 function renderBlock(block, esc) {
-  if (block.type === 'link' && /^\/(?!\/)/.test(block.href)) return `<p><a class="text-link" href="${esc(block.href)}">${esc(block.label)} ↗</a></p>`;
+  if (block.type === 'link' && /^\/(?!\/)/.test(block.href)) {
+    return `<p><a class="text-link" href="${esc(block.href)}"${block.download ? ' download' : ''}>${esc(block.label)} ${block.download ? '↓' : '↗'}</a></p>`;
+  }
   if (block.type === 'heading') return `<h3>${esc(block.text)}</h3>`;
   if (block.type === 'paragraph' || block.type === 'note') return `<p class="${block.type === 'note' ? 'seo-guide-note-block' : ''}">${esc(block.text)}</p>`;
   if (block.type === 'list') {
@@ -207,6 +245,10 @@ function renderRfqArticleBody(article, esc, image) {
 }
 
 function renderGuideArticle(article, page, esc, image) {
+  if (article.summaryOnly) {
+    const articleId = `guide-topic-${article.id}`;
+    return `<section class="seo-guide-article seo-guide-topic" id="${esc(articleId)}"><header><h2>${esc(article.visibleTitle)}</h2><p class="seo-guide-article-description">${esc(article.summaryText)}</p><p><a class="text-link" href="${esc(article.summaryPath)}">${esc(article.summaryLinkText)} ↗</a></p></header></section>`;
+  }
   const sourceHero = article.image && article.image !== page.image
     ? `<figure class="seo-guide-article-hero">${image(article.image, article.imageAlt, 'seo-guide-hero-image')}<figcaption>${esc(article.imageCaption || article.imageAlt)}</figcaption></figure>`
     : '';
@@ -240,27 +282,42 @@ export function renderGuidePage(page, esc, image, layout='4', editorialVariant='
   const displayPage = page.id === 'home' ? {...page, articles:(page.articles || []).filter(article => article.id !== 'about')} : page;
   const note = hubPlanningNotes[page.id];
   const noteSection = note ? `<section class="seo-guide-article seo-guide-topic" id="${note.id}"><header><h2>${esc(note.title)}</h2><p class="seo-guide-article-description">${esc(note.text)}</p></header></section>` : '';
-  const articles = displayPage.articles.map(article => renderGuideArticle(article, displayPage, esc, image)).join('') + noteSection;
+  const planning = additionalReading[page.id];
+  const reading = planning ? `<nav aria-label="Related planning decisions" class="seo-guide-note">${planning.map(([href, label]) => `<p><a class="text-link" href="${esc(href)}">${esc(label)} ↗</a></p>`).join('')}</nav>` : '';
+  const articles = displayPage.articles.map(article => renderGuideArticle(article, displayPage, esc, image)).join('') + noteSection + reading;
   const sectionLinks = displayPage.hub
     ? `${displayPage.calculator ? '<a href="#landed-cost-calculator">Calculator</a>' : ''}${displayPage.articles[0].sections.map((section, index) => `<a href="#${esc(section.id || `guide-section-${index + 1}`)}">${esc(section.title)}</a>`).join('')}`
-    : displayPage.articles.map(article => `<a href="#guide-topic-${article.id}">${esc(article.label)} · ${esc(article.visibleTitle)}</a>`).join('') + (note ? `<a href="#${note.id}">${esc(note.title)}</a>` : '');
+    : displayPage.articles.map(article => {
+      const title = article.label === article.visibleTitle ? article.label : `${article.label} · ${article.visibleTitle}`;
+      return `<a href="#guide-topic-${article.id}">${esc(title)}</a>`;
+    }).join('') + (note ? `<a href="#${note.id}">${esc(note.title)}</a>` : '');
   const preferred = page.target || catalogTargets[page.category] || catalogTargets['Buyer planning'];
   const related = [];
   const seen = new Set([page.id]);
-  for (const link of page.related || []) {
+  const planningLinks = (relatedPlanning[page.id] || []).map(id => ({ id }));
+  const maxRelated = page.hub || planningLinks.length ? 8 : 6;
+  for (const link of [...(page.related || []), ...planningLinks]) {
     const target = seoPages.find(candidate => candidate.id === link.id);
     if (target && !seen.has(target.id)) { seen.add(target.id); related.push({id:target.id,label:link.label || target.label}); }
-    if (related.length >= 6) break;
+    if (related.length >= maxRelated) break;
   }
   for (const candidate of seoPages.filter(x => x.category === page.category && x.id !== page.id)) {
-    if (related.length >= 6) break;
+    if (related.length >= maxRelated) break;
     if (!seen.has(candidate.id)) { seen.add(candidate.id); related.push({id:candidate.id,label:candidate.label}); }
   }
   const topicImage = page.image ? image(page.image, page.imageAlt, 'seo-guide-hero-image', page.path === '/project-supply-importer-resources/') : '';
+  const reviewDate = page.reviewedDate
+    ? new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${page.reviewedDate}T00:00:00Z`))
+    : '';
+  const byline = reviewDate ? `<p class="seo-guide-byline">By ${esc(page.author || 'Asina Global')} <span aria-hidden="true">·</span> Last reviewed <time datetime="${esc(page.reviewedDate)}">${esc(reviewDate)}</time></p>` : '';
+  const useReviewButton = Boolean(page.hub) || page.id === 'multi-unit-supply';
+  const primaryLink = useReviewButton
+    ? '<a class="btn seo-guide-primary" href="/project-review/">Start a project review <span aria-hidden="true">↗</span></a>'
+    : `<a class="text-link" href="?concept=I-03-C&view=${preferred[0]}">${esc(preferred[1])} ↗</a>`;
   return `<article class="seo-guide-page" data-guide-id="${esc(page.id)}" data-article-layout="${layout}" data-editorial-variant="${layout === '4' ? editorialVariant : '1'}">
     <nav class="seo-guide-breadcrumbs" aria-label="Breadcrumb"><a href="?concept=I-03-C&view=home">Home</a><span> / </span><a href="${guideIndexHref()}">Project guides</a><span> / </span>${page.hub ? `<a href="${guideHref(page.hub, layout)}">${esc(seoPages.find(item => item.id === page.hub).label)}</a><span> / </span>` : ''}<span aria-current="page">${esc(page.label)}</span></nav>
-    <header class="seo-guide-hero"><div><p class="eyebrow">${esc(page.category)} ${page.serviceType ? `/ ${esc(page.serviceType)}` : ''}</p><h1>${esc(page.visibleTitle)}</h1><p class="seo-guide-deck">${esc(page.lead || page.description)}</p><a class="${page.id==='multi-unit-supply'?'btn seo-guide-primary':'text-link'}" href="?concept=I-03-C&view=${preferred[0]}">${esc(page.id==='multi-unit-supply'?'Start a project review':preferred[1])} ↗</a></div>${topicImage ? `<figure>${topicImage}<figcaption>${esc(page.imageCaption || page.imageAlt)}</figcaption></figure>` : ''}</header>
-    <div class="seo-guide-reading-layout">${sectionLinks ? `<aside class="seo-guide-toc"><p class="eyebrow">IN THIS GUIDE</p><nav aria-label="Guide topics">${sectionLinks}</nav><a class="text-link" href="?concept=I-03-C&view=consultation">Start a project review ↗</a></aside>` : ''}<div class="seo-guide-story"><div class="seo-guide-articles">${articles}</div></div></div>
+    <header class="seo-guide-hero"><div><p class="eyebrow">${esc(page.category)} ${page.serviceType ? `/ ${esc(page.serviceType)}` : ''}</p><h1>${esc(page.visibleTitle)}</h1><p class="seo-guide-deck">${esc(page.lead || page.description)}</p>${byline}${primaryLink}</div>${topicImage ? `<figure>${topicImage}<figcaption>${esc(page.imageCaption || page.imageAlt)}</figcaption></figure>` : ''}</header>
+    <div class="seo-guide-reading-layout">${sectionLinks ? `<aside class="seo-guide-toc"><p class="eyebrow">IN THIS GUIDE</p><nav aria-label="Guide topics">${sectionLinks}</nav>${useReviewButton ? '' : '<a class="text-link" href="?concept=I-03-C&view=consultation">Start a project review ↗</a>'}</aside>` : ''}<div class="seo-guide-story"><div class="seo-guide-articles">${articles}</div></div></div>
     <section class="seo-guide-related"><div><p class="eyebrow">CONNECTED READING</p><h2>Related project guides</h2></div><nav aria-label="Related guides">${related.map(link => { const target = seoPages.find(candidate => candidate.id === link.id); return `<a href="${guideHref(link.id, layout)}"><span>${esc(target?.category || page.category)}</span><strong>${esc(target?.visibleTitle || link.label)}</strong><small>Open guide ↗</small></a>`; }).join('')}</nav></section>
     <nav class="seo-guide-next-stage" aria-label="Continue to project review"><span class="eyebrow">PUT THIS GUIDE TO WORK</span><a href="?concept=I-03-C&view=consultation"><span><strong>Share the project details with Asina Global.</strong><small>Include this guide, your drawings or cabinet references, destination, quantity, and any questions for review.</small></span><b>Start a project review ↗</b></a></nav>
   </article>`;

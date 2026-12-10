@@ -23,7 +23,7 @@ const bundles = new Map(Object.entries(result.metafile.outputs)
   .map(([file, details]) => [path.basename(details.entryPoint), "/assets/bundles/" + path.basename(file)]));
 
 const stylesheetPaths = new Map();
-for (const source of ["/base.css", "/assets/fonts.css"]) {
+for (const source of ["/base.css", "/assets/fonts.css", "/guide-topics.css"]) {
   const filename = path.basename(source, ".css");
   let css = await fs.readFile(path.join(root, source.slice(1)), "utf8");
   if (source === "/assets/fonts.css") {
@@ -45,7 +45,10 @@ for (const entry of await fs.readdir(root, { withFileTypes: true, recursive: tru
   const src = bundles.get(useStaticPage ? "static-page.js" : "app.js");
   const updated = original
     .replace(/(<script type="module" src=")\/app\.js("><\/script>)/, `$1${src}$2`)
-    .replace(/(<link\b[^>]*\bhref=")(\/base\.css|\/assets\/fonts\.css)(")/g,
-      (_, before, stylesheet, after) => before + stylesheetPaths.get(stylesheet) + after);
+    .replace(/(<link\b[^>]*\bhref=")([^"]+)(")/g,
+      (link, before, stylesheet, after) =>
+        stylesheetPaths.has(stylesheet)
+          ? before + stylesheetPaths.get(stylesheet) + after
+          : link);
   if (updated !== original) await fs.writeFile(file, updated);
 }

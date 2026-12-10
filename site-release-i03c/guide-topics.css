@@ -29,6 +29,27 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
+.i03.ref-c .seo-guide-byline {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0 0 8px;
+}
+
+.i03.ref-c .seo-guide-page .seo-guide-toc > nav {
+  padding-inline-end: 28px;
+  mask-image: linear-gradient(to right, black calc(100% - 22px), transparent);
+}
+
+.i03.ref-c .seo-guide-page .seo-guide-toc > nav:focus-within {
+  mask-image: none;
+}
+
+@media (min-width: 768px) {
+  .i03.ref-c .seo-guide-page:has(.seo-guide-byline) {
+    padding-inline: 4vw;
+  }
+}
+
 .i03.ref-c .landed-cost-inputs {
   display: grid;
   gap: 12px 20px;
