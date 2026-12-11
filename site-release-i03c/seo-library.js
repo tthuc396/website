@@ -125,7 +125,7 @@ function renderArticleLayoutPicker(layout, esc, page, editorialVariant='1') {
 }
 
 export function renderGuideIndex(esc) {
-  const listPages = seoPages.filter(page => page.path !== '/');
+  const listPages = seoPages.filter(page => !['/', '/privacy-policy/'].includes(page.path));
   const groups = categoryOrder.map(category => {
     const pages = listPages.filter(page => page.category === category);
     if (!pages.length) return '';
@@ -277,6 +277,29 @@ function renderGuideArticle(article, page, esc, image) {
   return `<details class="seo-guide-article" id="${articleId}" ${page.openArticleId === article.id ? 'open' : ''}><summary><span class="seo-guide-article-summary-copy"><small>${esc(article.label)}</small><strong>${esc(article.visibleTitle)}</strong><span class="seo-guide-article-description">${esc(article.description)}</span></span>${summaryImage}<b class="seo-guide-article-toggle" aria-hidden="true"></b></summary><div class="seo-guide-article-content">${content}</div></details>`;
 }
 
+const guideHubChapterLabels = {
+  'importer-resources': 'Import planning',
+  'supplier-guide': 'Cabinet suppliers',
+  'lead-times': 'Lead times',
+  'container-economics': 'Container capacity',
+  'landed-cost': 'Landed cost',
+  'import-vs-domestic': 'Import vs. domestic',
+  'shipping-responsibility': 'Freight and receiving',
+  'imported-quality': 'Quality checks',
+  'rfq': 'Quote preparation',
+  'buyer-paths': 'Buyer paths',
+  'commercial-mixed': 'Florida commercial projects',
+  'orlando': 'Orlando projects',
+  'multifamily-supply': 'Multifamily projects',
+  'dealer-supply': 'Dealer supply',
+  'supplier-comparison': 'Compare suppliers',
+  'quartz-procurement': 'Wholesale quartz',
+  'multi-unit': 'Repeat cabinet orders',
+  'furniture': 'Furniture packages',
+  'restaurant-furniture': 'Franchise rollouts',
+  'hospitality-ffe': 'Hospitality FF&E'
+};
+
 export function renderGuidePage(page, esc, image, layout='4', editorialVariant='5') {
   activeArticleLayout = articleLayouts.some(item => item.id === String(layout)) ? String(layout) : '4';
   layout = activeArticleLayout;
@@ -293,8 +316,9 @@ export function renderGuidePage(page, esc, image, layout='4', editorialVariant='
     ? `${displayPage.calculator ? '<a href="#landed-cost-calculator">Calculator</a>' : ''}${displayPage.articles[0].sections.map((section, index) => `<a href="#${esc(section.id || `guide-section-${index + 1}`)}">${esc(section.title)}</a>`).join('')}`
     : displayPage.articles.map(article => {
       const title = article.label === article.visibleTitle ? article.label : `${article.label} · ${article.visibleTitle}`;
-      return `<a href="#guide-topic-${article.id}">${esc(title)}</a>`;
-    }).join('') + (note ? `<a href="#${note.id}">${esc(note.title)}</a>` : '');
+      const chapterLabel = projectReviewHubs.has(page.id) ? guideHubChapterLabels[article.id] : undefined;
+      return `<a href="#guide-topic-${article.id}">${esc(chapterLabel ?? title)}</a>`;
+    }).join('') + (note ? `<a href="#${note.id}">${esc(projectReviewHubs.has(page.id) ? 'Planning notes' : note.title)}</a>` : '');
   const preferred = page.target || catalogTargets[page.category] || catalogTargets['Buyer planning'];
   const related = [];
   const seen = new Set([page.id]);
@@ -309,7 +333,8 @@ export function renderGuidePage(page, esc, image, layout='4', editorialVariant='
     if (related.length >= maxRelated) break;
     if (!seen.has(candidate.id)) { seen.add(candidate.id); related.push({id:candidate.id,label:candidate.label}); }
   }
-  const topicImage = page.image ? image(page.image, page.imageAlt, 'seo-guide-hero-image', page.path === '/project-supply-importer-resources/') : '';
+  const priorityHero = page.id === 'import-planning' || page.id === 'furniture-packages';
+  const topicImage = page.image ? image(page.image, page.imageAlt, 'seo-guide-hero-image', priorityHero) : '';
   const reviewDate = page.reviewedDate
     ? new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${page.reviewedDate}T00:00:00Z`))
     : '';

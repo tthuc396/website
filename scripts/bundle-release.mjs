@@ -7,7 +7,7 @@ import { pathToFileURL } from "node:url";
 const root = path.resolve(process.env.ASINA_DEPLOY_DIR || "site-release-i03c");
 const output = path.join(root, "assets", "bundles");
 const { restoredGuides } = await import(pathToFileURL(path.join(root, "restored-guides.js")));
-const staticPaths = new Set(["/countertops/", "/project-supply-importer-resources/", ...restoredGuides.map(guide => guide.path)]);
+const staticPaths = new Set(["/countertops/", "/project-supply-importer-resources/", "/custom-furniture-packages/", ...restoredGuides.map(guide => guide.path)]);
 const result = await build({
   entryPoints: [path.join(root, "app.js"), path.join(root, "static-page.js")],
   outdir: output,

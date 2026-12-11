@@ -1,5 +1,5 @@
 const localViewMetadata = {
-  home: ["Project Cabinetry, Countertops & Furniture | Asina Global", "Florida-based project supply for cabinetry, countertops and furniture packages. Explore kitchen, vanity and wardrobe programs, then start a project review."],
+  home: ["Project Cabinetry, Countertops & Furniture | Asina Global", "Explore Asina Global cabinetry, countertops and custom furniture for Florida projects. Compare kitchen, vanity and wardrobe options and start a project review."],
   rooms: ["Complete Room Applications | Asina Global", "Explore four cabinet transformations, popular kitchen pairings, hardware, hood covers, vanity and wardrobe applications in one complete-room reference."],
   lookbook: ["Complete Room Applications | Asina Global", "Explore four cabinet transformations, popular kitchen pairings, hardware, hood covers, vanity and wardrobe applications in one complete-room reference."],
   technical: ["Cabinet Box Construction & Specifications | Asina Global", "Review cabinet construction, box materials, separate front options, hardware and installation notes. Confirm project specifications during review."],
@@ -11,7 +11,7 @@ const localViewMetadata = {
   "accessories-catalogue": ["Accessories Catalogue | Asina Global", "Browse Asina Global’s Accessories Catalogue online. Confirm item selection, cabinet fit, hardware and suitability during project review."],
   countertops: ["Countertops & Full-Height Backsplashes | Asina Global", "Explore quartz, granite and laminate countertops, full-height backsplashes, material comparisons and eight edge-profile visuals. Request a project quote."],
   "vanity-wardrobe": ["Vanity & Wardrobe Systems | Asina Global", "Explore vanity cabinetry, wardrobe layouts and closet storage systems. Compare cabinet configurations and accessory options before a project review."],
-  faqs: ["Cabinetry & Countertop Project FAQs | Asina Global", "Answers on cabinet construction, 17 door profiles, finishes, Quick Book references, accessories, countertops and how a project review works with Asina Global."],
+  faqs: ["Cabinetry & Countertop Project FAQs | Asina Global", "Answers on cabinet construction, 17 door profiles, finishes, Quick Book references, accessories, countertops and how a project review works."],
   consultation: ["Start a Project Review | Asina Global", "Prepare a project review with room plans, cabinet selections, profiles, finishes, Quick Book codes, accessories and destination."],
   about: ["About Asina Global | Project Supply", "Learn how Asina Global coordinates cabinetry, countertops, project review, quality checks, packing and shipping planning with its manufacturing partner."],
   guides: ["Project Guides & Resources | Asina Global", "Browse cabinet supply, countertops, furniture packages, buyer planning, project operations and Florida commercial supply guides from Asina Global."]

@@ -119,7 +119,8 @@ const entries = [
     hub: 'import-planning',
     topic: 'landed-cost',
     title: 'Landed cost calculator for imported cabinets',
-    description: 'Landed cost calculator for imported cabinets: add product, freight, duties, broker and port fees and inland delivery in USD for a total and per-unit average.',
+    seoTitle: 'Landed Cost Calculator for Imported Cabinets',
+    description: 'Estimate landed cost for imported cabinets: enter product, freight, duties, brokerage, port fees and inland delivery to see a total and per-unit average.',
     lead: 'Add the product and every separate charge required to reach the named handoff. Enter your own quote and broker estimates in USD. Confirm customs treatment and final charges with the parties responsible.',
     calculator: true,
     sections: [
@@ -173,11 +174,11 @@ const entries = [
         id: 'tariffs',
         title: 'Tariffs on imported cabinets',
         blocks: [
-          paragraph('Source check: December 11, 2026. Proclamation 11000 schedules the Section 232 rate for covered kitchen cabinets and vanities to rise from 25% to 50% on January 1, 2027, with exceptions for countries with applicable agreements. Verify the rate for the specific entry with a customs broker.'),
+          paragraph('Source check: December 11, 2026. Proclamation 11000 schedules the Section 232 duty on covered wood kitchen cabinets, vanities and their parts to rise from 25% to 50% on January 1, 2027, subject to applicable country agreements. The rate depends on when goods are entered or withdrawn from warehouse for consumption. Confirm the rate for the specific entry with a customs broker.'),
           paragraph('Section 301 is a separate measure. For a specific shipment, confirm the HTS classification, country of origin, expected entry date, and applicable measures with the customs broker before quoting or releasing the order.'),
           references([
-            ['https://www.federalregister.gov/d/2026-00327', 'Federal Register document 2026-00327'],
-            ['https://www.govinfo.gov/content/pkg/FR-2026-01-09/pdf/2026-00327.pdf', 'Proclamation 11000 (GovInfo PDF)'],
+            ['https://www.govinfo.gov/content/pkg/FR-2025-10-06/pdf/2025-19482.pdf', 'Proclamation 10976 (GovInfo PDF)'],
+            ['https://www.govinfo.gov/content/pkg/FR-2026-01-09/html/2026-00327.htm', 'Proclamation 11000 (GovInfo text)'],
             ['https://ustr.gov/issue-areas/enforcement/section-301-investigations/search', 'USTR Section 301 product search']
           ])
         ]
@@ -301,6 +302,18 @@ const entries = [
   }
 ];
 
+const historicalAuthors = {
+  'cabinet-import-shipping-responsibility': 'Chuck Tran',
+  'cabinet-lead-times-builders-import-stock': 'Chuck Tran',
+  'commercial-cabinet-countertop-supply-florida': 'Kim Nguyen',
+  'how-many-kitchens-fit-40ft-container': 'Chuck Tran',
+  'how-to-choose-wholesale-cabinet-supplier': 'Chuck Tran',
+  'imported-cabinet-quality-qa': 'Chuck Tran',
+  'landed-cost-imported-cabinets': 'Chuck Tran',
+  'rfq-procurement-resources': 'Chuck Tran',
+  'wholesale-cabinet-supply-for-dealers': 'Chuck Tran',
+};
+
 export const restoredGuides = [...entries, quartzGuideEntry]
   .map(normalizeImportEntry)
   .map(entry => ({ ...entry, ...marketGuideContent[entry.slug] }))
@@ -323,6 +336,7 @@ export const restoredGuides = [...entries, quartzGuideEntry]
   hub,
   topic,
   calculator,
+  author: historicalAuthors[slug],
   reviewedDate: ['landed-cost-imported-cabinets', 'cabinet-import-shipping-responsibility'].includes(slug)
     ? '2026-12-10'
     : '2026-12-11',

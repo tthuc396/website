@@ -20,9 +20,9 @@ Asina Global is a Florida-based supplier of cabinetry, countertops, full-height 
 - [How to choose a wholesale cabinet supplier](https://asinaglobal.com/how-to-choose-wholesale-cabinet-supplier/): Compare specifications, quote exclusions, approvals, QA and the handoff.
 - [Wholesale cabinet supply for dealers](https://asinaglobal.com/wholesale-cabinet-supply-for-dealers/): Prepare an RFQ for a dealer program with repeatable references and clear receiving responsibilities.
 - [Wholesale quartz countertops in Florida](https://asinaglobal.com/quartz-countertops-wholesale-florida/): Prepare surface quantities, edge selections and handoff responsibilities for a quote.
-- [Landed cost calculator for imported cabinets](https://asinaglobal.com/landed-cost-imported-cabinets/): Enter project costs, compare total and per-unit estimates, and review omissions with the parties responsible for each charge.
+- [Landed cost calculator for imported cabinets](https://asinaglobal.com/landed-cost-imported-cabinets/): Enter project costs and compare total and per-unit estimates. The hypothetical worked example totals $13,000 for 10 equal units, or $1,300 per unit.
 - [Orlando commercial project supply](https://asinaglobal.com/orlando-commercial-project-supply/): Coordinate casework, counters, trades and delivery around a named receiving point.
-- [Import vs. domestic cabinet costs](https://asinaglobal.com/import-vs-domestic-cabinets-cost/): Compare equivalent quotes at the same delivery point and review tariff considerations.
+- [Import vs. domestic cabinet costs](https://asinaglobal.com/import-vs-domestic-cabinets-cost/#tariffs): Compare equivalent quotes at the same delivery point. As checked on December 11, 2026, [Proclamation 11000](https://www.govinfo.gov/content/pkg/FR-2026-01-09/html/2026-00327.htm) schedules the Section 232 duty on covered wood kitchen cabinets, vanities and parts to rise from 25% to 50% on January 1, 2027, subject to applicable country agreements. Confirm the rate for the specific entry with a customs broker.
 - [Multifamily cabinet and countertop supply in Florida](https://asinaglobal.com/multifamily-cabinet-countertop-supply-florida/): Prepare unit-type schedules, phase plans, and bid inputs.
 - [Cabinet import shipping responsibility](https://asinaglobal.com/cabinet-import-shipping-responsibility/): Assign freight, customs, receiving and damage reporting for the agreed handoff.
 - [Pre-shipment quality checks](https://asinaglobal.com/imported-cabinet-quality-qa/): Document cabinet inspection and packing checks against an approved specification.
@@ -35,4 +35,5 @@ Asina Global is a Florida-based supplier of cabinetry, countertops, full-height 
 Send the room or project category, destination, estimated scope or quantity, any product or finish references, and target dates if available. Project drawings can follow by email after review. Pricing, timing, fit and responsibility depend on the project scope and approved specifications.
 
 - [Start a project review](https://asinaglobal.com/project-review/)
+- [Asina Global on Procore](https://pcn.us01.procore.com/p/asina-global-llc-longwood): Claimed supplier profile for the Longwood business.
 - [Full site index](https://asinaglobal.com/llms.txt)

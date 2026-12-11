@@ -66,6 +66,9 @@
 .i03.refinement.ref-c .form-jump-link{display:inline-flex;align-items:center;gap:9px;min-height:44px;margin-top:12px;padding:12px 16px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
 .i03.refinement.ref-c .form-jump-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .i03.refinement.ref-c .consult-form :is(.local-note, .field-note, .form-privacy) { font-size: 13px; }
+.i03.refinement.ref-c .consult-form > label { align-content: start; }
+.i03.refinement.ref-c .consult-form > label > :is(input, select) { block-size: 48px; }
+.i03.refinement.ref-c .consult-form > label > .field-label { min-block-size: 19.5px; }
 .i03.refinement.ref-c .folio-bottom { font-size: 13px; }
 .i03.refinement.ref-c #consultation:has(.consultation-layout) .consultation-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
 .i03.refinement.ref-c #consultation:has(.consultation-layout) .consultation-copy,.i03.refinement.ref-c #consultation:has(.consultation-layout) .consultation-contact,.i03.refinement.ref-c #consultation:has(.consultation-layout) .consultation-followup,.i03.refinement.ref-c #consultation:has(.consultation-layout) .consult-form{min-width:0}

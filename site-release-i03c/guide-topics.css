@@ -36,16 +36,18 @@
 }
 
 .i03.ref-c .seo-guide-page .seo-guide-toc > nav {
-  padding-inline-end: 28px;
+  padding-inline-end: 32px;
   mask-image: linear-gradient(to right, black calc(100% - 22px), transparent);
+  -webkit-mask-image: linear-gradient(to right, black calc(100% - 22px), transparent);
 }
 
 .i03.ref-c .seo-guide-page .seo-guide-toc > nav:focus-within {
   mask-image: none;
+  -webkit-mask-image: none;
 }
 
 @media (min-width: 768px) {
-  .i03.ref-c .seo-guide-page:has(.seo-guide-byline) {
+  .i03.ref-c .seo-guide-page:is(:has(.seo-guide-byline), [data-guide-id="furniture-packages"]) {
     padding-inline: 4vw;
   }
 }

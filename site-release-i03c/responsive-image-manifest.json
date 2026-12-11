@@ -3932,16 +3932,16 @@
     "height": 1759,
     "sources": [
       {
-        "src": "assets/responsive/furniture-7b857cd389-480.webp",
+        "src": "assets/responsive/furniture-hero-4d57560787-320.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/responsive/furniture-hero-cc54c618cc-480.webp",
         "width": 480
       },
       {
-        "src": "assets/responsive/furniture-202a80c1b8-840.webp",
+        "src": "assets/responsive/furniture-hero-75226ff83e-840.webp",
         "width": 840
-      },
-      {
-        "src": "assets/seo-pages/furniture.jpeg",
-        "width": 1243
       }
     ]
   },
