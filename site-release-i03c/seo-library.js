@@ -5,8 +5,9 @@ import {normalizeMarketHubs} from './market-guide-content.js';
 import {normalizeImportHub} from './import-guide-consolidation.js';
 
 const authoredHubs = new Set(['import-planning', 'commercial-supply', 'multi-unit-supply']);
+const projectReviewHubs = new Set([...authoredHubs, 'furniture-packages']);
 const updatedHubs = normalizeMarketHubs(hubPages.map(normalizeImportHub)).map(page => authoredHubs.has(page.id)
-  ? { ...page, author: 'Chuck Tran', reviewedDate: '2026-12-10' }
+  ? { ...page, author: 'Chuck Tran', reviewedDate: '2026-12-11' }
   : page);
 const seoPages = [...updatedHubs, ...restoredGuides];
 const relatedPlanning = {
@@ -207,7 +208,7 @@ function renderGuideSections(sections, esc, image, pageId, articleId, standalone
     const level = standalone ? 'h2' : 'h3';
     const heading = displayTitle && displayTitle !== 'Overview' ? `<${level}>${esc(displayTitle)}</${level}>` : '';
     const sectionVisuals = (section.visuals || []).filter(visual => !(visual.alt === 'Kim Nguyen' && ['multi-unit-supply','commercial-supply'].includes(pageId)));
-    const visuals = sectionVisuals.length ? `<div class="seo-guide-visuals${sectionVisuals.length > 1 ? ' has-multiple' : ''}">${sectionVisuals.map(visual => `<figure>${image(visual.image, visual.alt, 'seo-guide-inline-image')}<figcaption>${esc(visual.caption || visual.alt)}</figcaption></figure>`).join('')}</div>` : '';
+    const visuals = sectionVisuals.length ? `<div class="seo-guide-visuals${sectionVisuals.length > 1 ? ' has-multiple' : ''}">${sectionVisuals.map(visual => `<figure>${image(visual.image, visual.alt, 'seo-guide-inline-image', visual.priority)}<figcaption>${esc(visual.caption || visual.alt)}</figcaption></figure>`).join('')}</div>` : '';
     const blocks = section.blocks.filter(block => {
       if (block.type === 'heading' && block.text.trim() === section.title?.trim()) return false;
       if (block.type === 'paragraph' || block.type === 'note' || block.type === 'heading') {
@@ -252,15 +253,15 @@ function renderGuideArticle(article, page, esc, image) {
   const sourceHero = article.image && article.image !== page.image
     ? `<figure class="seo-guide-article-hero">${image(article.image, article.imageAlt, 'seo-guide-hero-image')}<figcaption>${esc(article.imageCaption || article.imageAlt)}</figcaption></figure>`
     : '';
-  const summaryImage = article.image && article.image !== page.image
-    ? `<figure class="seo-guide-article-thumb">${image(article.image, article.imageAlt, 'seo-guide-article-thumb-image')}</figure>`
-    : '';
   const body = article.id === 'rfq' ? `<div class="seo-guide-rfq">${renderRfqArticleBody(article, esc, image)}</div>` : renderGuideSections(article.sections, esc, image, page.id, article.id, Boolean(page.hub));
   const articleId = `guide-topic-${article.id}`;
   const content = `${sourceHero}${body}`;
   if (page.hub) return `<section id="${articleId}">${page.calculator ? renderLandedCostCalculator() : ''}${content}</section>`;
   if (page.articles.length === 1) return `<section class="seo-guide-single-topic" id="${articleId}"><h2>${esc(article.visibleTitle)}</h2><p class="seo-guide-lead">${esc(article.description)}</p>${content}</section>`;
-  if (['import-planning', 'commercial-supply', 'multi-unit-supply', 'furniture-packages', 'manufacturing-quality'].includes(page.id)) {
+  if (projectReviewHubs.has(page.id)) {
+    return `<section class="seo-guide-article seo-guide-topic" id="${articleId}"><header><h2>${esc(article.visibleTitle)}</h2></header><div class="seo-guide-article-content">${content}</div></section>`;
+  }
+  if (page.id === 'manufacturing-quality') {
     const restoredTopic = article.id === 'supplier-guide' ? 'supplier-comparison' : article.id;
     const guide = restoredGuides.find(item => item.topic === restoredTopic);
     const overview = article.sections.find(section => section.title === 'Overview');
@@ -270,6 +271,9 @@ function renderGuideArticle(article, page, esc, image) {
       <details ${page.openArticleId === article.id ? 'open' : ''}><summary>More about ${esc(article.label)}</summary><div class="seo-guide-article-content">${content}</div></details>
     </section>`;
   }
+  const summaryImage = article.image && article.image !== page.image
+    ? `<figure class="seo-guide-article-thumb">${image(article.image, article.imageAlt, 'seo-guide-article-thumb-image')}</figure>`
+    : '';
   return `<details class="seo-guide-article" id="${articleId}" ${page.openArticleId === article.id ? 'open' : ''}><summary><span class="seo-guide-article-summary-copy"><small>${esc(article.label)}</small><strong>${esc(article.visibleTitle)}</strong><span class="seo-guide-article-description">${esc(article.description)}</span></span>${summaryImage}<b class="seo-guide-article-toggle" aria-hidden="true"></b></summary><div class="seo-guide-article-content">${content}</div></details>`;
 }
 
@@ -310,7 +314,7 @@ export function renderGuidePage(page, esc, image, layout='4', editorialVariant='
     ? new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${page.reviewedDate}T00:00:00Z`))
     : '';
   const byline = reviewDate ? `<p class="seo-guide-byline">By ${esc(page.author || 'Asina Global')} <span aria-hidden="true">·</span> Last reviewed <time datetime="${esc(page.reviewedDate)}">${esc(reviewDate)}</time></p>` : '';
-  const useReviewButton = Boolean(page.hub) || page.id === 'multi-unit-supply';
+  const useReviewButton = Boolean(page.hub) || projectReviewHubs.has(page.id);
   const primaryLink = useReviewButton
     ? '<a class="btn seo-guide-primary" href="/project-review/">Start a project review <span aria-hidden="true">↗</span></a>'
     : `<a class="text-link" href="?concept=I-03-C&view=${preferred[0]}">${esc(preferred[1])} ↗</a>`;

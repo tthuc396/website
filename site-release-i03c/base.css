@@ -149,8 +149,9 @@
   }
 }
 @media(max-width:767px){
- .i03.refinement.ref-c #consultation:has(.consultation-layout) .section-heading:not(:has(.chapter-index)){grid-template-columns:minmax(0,1fr);gap:8px 0}
- .i03.refinement.ref-c #consultation:has(.consultation-layout) .section-heading:not(:has(.chapter-index))>*{grid-column:1}
+ .i03.refinement.ref-c .section > .section-heading:not(:has(.chapter-index)){grid-template-columns:minmax(0,1fr);gap:8px 0}
+ .i03.refinement.ref-c .section > .section-heading:not(:has(.chapter-index)) > :is(h2, .section-intro){grid-column:1;grid-row:auto}
+ .i03.ref-c .comparison[data-interactive] .comparison-label{top:8px;bottom:auto}
  .i03.refinement.ref-c #consultation:has(.consultation-layout) .consultation-layout{display:flex;flex-direction:column}
  .i03.refinement.ref-c #consultation:has(.consultation-layout) .consultation-copy{order:1}
  .i03.refinement.ref-c #consultation:has(.consultation-layout) .consultation-followup{order:2}
@@ -254,19 +255,6 @@
 .i03.ref-c .quickbook-reading-note {
   grid-column: 1 / -1;
   max-width: 70ch;
-}
-
-@media (max-width: 767px) {
-  .i03.ref-c #material-comparison .section-heading {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-  }
-
-  .i03.ref-c #material-comparison .section-heading > :is(h2, .section-intro) {
-    grid-column: 1;
-    grid-row: auto;
-  }
-
 }
 
 .i03.ref-c :is([data-guide-id="cabinet-lead-times-builders-import-stock"], [data-guide-id="how-many-kitchens-fit-40ft-container"]) .seo-guide-table-wrap table {

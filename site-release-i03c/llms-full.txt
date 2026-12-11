@@ -15,7 +15,7 @@ Asina Global is a Florida-based supplier of cabinetry, countertops, full-height 
 ## Buyer planning guides
 
 - [Cabinet lead times](https://asinaglobal.com/cabinet-lead-times-builders-import-stock/): Plan drawings, approvals, production, shipping and site readiness around the project schedule.
-- [How many kitchens fit in a 40-foot container?](https://asinaglobal.com/how-many-kitchens-fit-40ft-container/): Work from the actual packing list, volume, weight and loading constraints.
+- [How many kitchens fit in a 40-foot container?](https://asinaglobal.com/how-many-kitchens-fit-40ft-container/): Maersk lists a nominal 76.4 m³ and maximum payload of 28,690 kg for its steel 40-foot high cube. Use the actual packing list and route limits for a kitchen-count estimate.
 - [Florida commercial cabinet and countertop supply](https://asinaglobal.com/commercial-cabinet-countertop-supply-florida/): Assemble a common scope before requesting pricing across trades or locations.
 - [How to choose a wholesale cabinet supplier](https://asinaglobal.com/how-to-choose-wholesale-cabinet-supplier/): Compare specifications, quote exclusions, approvals, QA and the handoff.
 - [Wholesale cabinet supply for dealers](https://asinaglobal.com/wholesale-cabinet-supply-for-dealers/): Prepare an RFQ for a dealer program with repeatable references and clear receiving responsibilities.

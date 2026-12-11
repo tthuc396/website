@@ -1,6 +1,11 @@
 const paragraph = text => ({ type: 'paragraph', text });
 const link = (href, label) => ({ type: 'link', href, label });
 const source = (url, label) => ({ type: 'references', items: [{ url, label }] });
+const diningStandard = source('https://www.access-board.gov/guidelines-and-standards/buildings-and-sites/about-the-ada-standards/ada-standards/', 'U.S. Access Board ADA Standards, sections 226 and 902');
+const specificationTable = (headings, rows) => ({
+  type: 'table',
+  rows: [{ header: true, cells: headings }, ...rows.map(cells => ({ cells }))]
+});
 const section = (title, ...blocks) => ({
   title,
   blocks: blocks.map(block => typeof block === 'string' ? paragraph(block) : block)
@@ -23,6 +28,8 @@ export const marketGuideContent = {
         'Avoid carrying unfinished quantities as though they were approved. Identify missing dimensions, tentative appliances, owner-furnished equipment and design alternates. A square-foot allowance can help procurement compare budget estimates, provided each bidder uses the same assumptions. Record whether the alternative changes edge length, seam layout, backsplash height or field labor so the adjustment can be priced separately.'),
       section('Distinguish commercial casework from kitchen equipment',
         'The phrase commercial kitchen cabinets can refer to architectural casework in an employee kitchen or restaurant service area, or to equipment specified for a food-preparation line. Identify the actual use of the room on the drawing and list food-service equipment, exhaust, plumbing and other specialty scopes separately. For a food-preparation area, confirm applicable equipment, material and installation requirements with the project design and food-service teams before asking a cabinet supplier to price it.',
+        'The Florida Building Commission publishes resources for the 8th Edition (2023). Ask the design team and permitting authority which edition and supplements govern the project, and record the applicable requirements in the bid documents.',
+        source('https://www.floridabuilding.org/fbc/links_to_code_resources.html', 'Florida Building Commission code resources'),
         'For a staff kitchen or breakroom, record the cabinet elevations, sink base, appliance openings, worktop, backsplash and any required support. For a restaurant dining or service area, clarify whether the bid includes built-in banquette bases, point-of-sale counters, display shelving or any movable furniture. Include grain direction, edge treatments and exposed back panels where customers will see them. Assign the party responsible for each connection so the cabinet quote and the equipment quote can be reconciled.',
         'For example, in a hypothetical Florida medical office with eight rooms using the same sink base, assign one standard elevation and mark the two rooms with reversed plumbing as a separate configuration. A reception desk and an employee kitchenette each get their own drawing and surface row. Apply the finish approval to the named rooms only, and use the exception list to identify changes to openings, hardware or counter dimensions. Before release, reconcile quantities by room and ask the designer to sign off on the affected cabinet and surface drawings together.',
         'Price the same receiving point when comparing Florida wholesale cabinets with a local casework proposal. Compare drawings, packing, freight, unloading, field measurement, fabrication and installation as separate responsibilities. Give the bidder each location and its access constraints. An Orlando tenant fit-out might require a reserved loading dock while another site accepts a warehouse drop. The job schedule should state which locations can take full room packages and where the site will need smaller releases.',
@@ -51,6 +58,7 @@ export const marketGuideContent = {
       section('Build your Central Florida site list',
         'Longwood sits north of Orlando in Seminole County. Use the actual delivery address for each site, even when the entire bid is described as Greater Orlando. A project may have one address for procurement, another for a staging warehouse and a separate receiving contact at each site. Put all three on the schedule, with the installation parcel or building clearly identified.',
         'For planning, distinguish a Longwood, Lake Mary or Altamonte Springs site from a site in the City of Orlando or elsewhere in Orange County. Ask the general contractor or property manager to verify which jurisdiction and property rules apply at that address. City and county development offices are starting points for the responsible project team when checking permitting or access requirements.',
+        'For a City of Orlando permit with a contract price above $5,000, the city’s inspection guide calls for a recorded Notice of Commencement before scheduling an inspection. Have the contractor check the project’s permit requirements separately from its delivery and receiving plan.',
         source('https://www.longwoodfl.org/292/Why-Longwood', 'City of Longwood location overview'),
         source('https://www.seminolecountyfl.gov/departments-services/development-services/', 'Seminole County Development Services'),
         source('https://www.orlando.gov/Building-Development/Permits-Inspections', 'City of Orlando permits and inspections')),
@@ -87,7 +95,9 @@ export const marketGuideContent = {
     sections: [
       section('Count kitchens and vanities by drawing revision',
         'The room schedule is the link between construction drawings and a purchasing release. For every unit type, list how many kitchens, vanities and other cabinet runs use the expected detail. Include each location, handed variation, finish package, drawing number and revision. Keep amenity and leasing rooms separate from resident units so the approval record and quantities remain clear.',
-        'A worked example can expose counting mistakes before quoting. Suppose a hypothetical building has 24 apartments, with 16 standard kitchens, six mirrored kitchens and two units with separate accessibility requirements. The order still totals 24 rooms, but each configuration keeps its own item list and countertop cutouts. Compare that list with each floor plan and verify that vanities and shared areas have their own counts.'),
+        'A worked example can expose counting mistakes before quoting. Suppose a hypothetical building has 24 apartments, with 16 standard kitchens, six mirrored kitchens and two units with separate accessibility requirements. The order still totals 24 rooms, but each configuration keeps its own item list and countertop cutouts. Compare that list with each floor plan and verify that vanities and shared areas have their own counts.',
+        'Ask the design team to identify which accessibility rules apply before assigning a unit type. For example, ADA section 804.2.1 sets a 40-inch minimum clearance for a covered pass-through kitchen. The project’s design team should confirm which rules and dimensions need to appear on the cabinet and countertop drawings.',
+        source('https://www.access-board.gov/guidelines-and-standards/buildings-and-sites/about-the-ada-standards/ada-standards/', 'U.S. Access Board ADA Standards, section 804')),
       visual(section('Approve one representative unit for each repeat condition',
         'Use a drawing, sample or mockup to agree on the level of approval needed for each repeated layout. A cabinet sample can settle finish and edge questions. A representative room can expose conflicts between door swings, adjacent walls, appliance clearances, sink placement and countertop edges. Record the approvals that carry into later phases and the conditions that need to be checked again.',
         'Keep references alongside the approved schedule. If a model unit used a finish unavailable for the next building, identify alternatives and request a new approval before releasing an affected package. Log the accepted color and construction, the person who signed off and the drawings it applies to. The receiver should be able to match an exception to a clearly labeled area.',
@@ -129,7 +139,9 @@ export const marketGuideContent = {
         'seo-pages/restaurant-furniture-detail-2.webp', 'Dining table and chairs arranged at an outdoor waterfront location', 'Outdoor dining furniture reference'),
       section('Put every local exception in the franchise repeat kit',
         'Each location needs an order count and an exceptions list. A remodel may reuse some furniture, a narrow storefront may change booth dimensions and a patio may need a different finish or material. Track these changes by store and item, with the pricing status and approver. Keep the unchanged items tied to the first approved package.',
-        'For example, a hypothetical three-location rollout may use one chair specification at all sites and a separate outdoor group at one. Put the outdoor pieces on a separate schedule line with the required location, use conditions, finish and quantity. This keeps one special order from being rolled into every subsequent release and gives the receiving team the right count for that store.'),
+        'For example, a hypothetical three-location rollout may use one chair specification at all sites and a separate outdoor group at one. Put the outdoor pieces on a separate schedule line with the required location, use conditions, finish and quantity. This keeps one special order from being rolled into every subsequent release and gives the receiving team the right count for that store.',
+        'Use the site’s approved dining layout to specify accessible tables and bases. Where ADA sections 226 and 902 apply, accessible dining top heights span 28 to 34 inches above the finished floor. Check the spaces under and around each table against the project drawings before approving substitutions.',
+        diningStandard),
       section('Work backward from each receiving window',
         'A store opening date leaves work after receiving. Schedule time for unloading, assembly, inspection or installation, cleanup and any replacement before opening. From the receiving date, work backward through dispatch, packing and label review, production, sample acceptance and drawing approval. Give each milestone an owner and record the assumption behind any estimate.',
         'Verify dock or curb access, mall or landlord restrictions, interior handling routes and holding capacity for each site. A location that cannot receive its full package at once may need staged delivery or different labels and packing order. Confirm who handles temporary storage, who can sign for packages and who checks count and condition before the delivery is closed.',
@@ -157,6 +169,8 @@ export const marketGuideContent = {
       section('Compare stock and production-to-order commitments',
         'Ask for availability by exact item and finish. Confirm the date a stock position was checked, whether units can be reserved, how partial availability affects the quote and what replacement stock can be expected after delivery. For production to order, ask what triggers the schedule and which approvals or quantities must be accepted first.',
         'Verify how minimums apply by item, finish, order or release. Ask how pricing changes if different items are grouped, if a project is split into phases or if one style needs a small replacement run. The first order sets a baseline, but the dealer should review commercial terms and availability on each release. Keep supplier estimates, reservations and approved commitments distinct.',
+        'If buying for resale and claiming a Florida sales tax exemption, have your tax team verify the applicable documentation. The Florida Department of Revenue states that its annual resale certificates generally expire on December 31.',
+        source('https://floridarevenue.com/taxes/taxesfees/pages/annual_resale_certificate_sut.aspx', 'Florida Department of Revenue annual resale certificate guidance'),
         link('/cabinet-lead-times-builders-import-stock/', 'Compare stock and import cabinet lead times')),
       section('Set up carton labels for your receiving team',
         'Give the supply team a warehouse or site contact and describe how the dealer receives, checks and redistributes packages. Ask for a packing list showing which cartons contain each line item and whether parts are packed across several packages. When shipping multiple jobs together, agree on labels that identify the dealer order, room or job and any fragile or special part.',
@@ -190,7 +204,9 @@ export const quartzGuideEntry = {
       link('/countertops/', 'See quartz material references and edge options')),
     section('Create a quantity schedule both trades can use',
       'Use a row per cabinet run or surface piece and add the repeated room count. Separate kitchens, vanities, common rooms and atypical pieces. Capture preliminary length and depth plus backsplash length and height where available. Identify whether the area is by finished surface, by slab, or provisional. Do not assume that a single square-foot figure covers a detailed cutting plan.',
-      'For example, 12 hypothetical kitchens at 30 square feet each give a preliminary 360 square feet of finished top area. Mark the number as an estimating input. Layout, seams, slab dimensions, cutout locations, breaks, pattern matching and offcuts determine material requirements after the relevant plans and dimensions are approved. List any backsplash area separately so reviewers know whether it is counted.'),
+      'For example, 12 hypothetical kitchens at 30 square feet each give a preliminary 360 square feet of finished top area. Mark the number as an estimating input. Layout, seams, slab dimensions, cutout locations, breaks, pattern matching and offcuts determine material requirements after the relevant plans and dimensions are approved. List any backsplash area separately so reviewers know whether it is counted.',
+      'Slab dimensions are product-specific. For example, Cambria publishes a 122 × 55.5-inch standard slab and a 132 × 65.5-inch jumbo slab. Those are Cambria’s published examples. Ask for the dimensions, bundle quantity and price of the specific slab in your quote, and ask the fabricator to confirm the expected yield.',
+      source('https://www.cambriausa.com/quartz-countertops/faq/about-cambria', 'Cambria published slab dimensions')),
     visual(section('Put the edge, seam and fixture details on the drawings',
       'Give the fabricator the intended edge profile, exposed edges, cutouts, seams and any full-height backsplash conditions. Pair each opening with the appliance or fixture reference and identify who provides the current specification. Note walls, outlets and adjacent existing materials. Confirm which drawings show every surface condition that affects the price and final fit.',
       'Assign the party responsible for measuring, checking supports, templating and approving fabrication. In early pricing, a dimension can be a planning allowance. Before release, the fabricator may need compatible substrates, an accessible site and the installed cabinet layout. Agree which items must be in place before measurement and what changes require a fresh review.'),
@@ -276,7 +292,11 @@ export function normalizeMarketHubs(pages) {
           section('Cabinet options for apartment and multifamily work',
             'Apartment packages often group base, wall and vanity cabinets by repeat layout. Finish, construction and assembly method depend on the specification, use and receiving plan. Compare assembled and ready-to-assemble packages against the same room requirements and account for site labor, staging, replacement parts and the way each unit is labeled.',
             link('/multifamily-cabinet-countertop-supply-florida/', 'Review the worked Florida multifamily schedule'),
-            link('/rfq-procurement-resources/', 'Prepare the multifamily RFQ'))
+            link('/rfq-procurement-resources/', 'Prepare the multifamily RFQ')),
+          section('Choose the right guide for each buying decision',
+            'Use the multifamily guide when the key decision is which cabinet and countertop packages repeat across units, and which need their own drawings, field measurements or release dates. Start with the dealer guide when buying cabinet packages for several customer orders and the priority is consistent specifications, clear reordering terms and a receiving process your team can use repeatedly.',
+            'Use the RFQ guide when bidders are pricing different versions of the package or the team still needs to assign delivery, installation or replacement responsibilities. Send the same room schedule and receiving assumptions to every bidder. Mark the decisions that are still open so price differences can be traced to scope, materials or timing.',
+            'If a release combines several job sites, decide whether a single receiver will sort cartons or each site will receive its own shipment. Put that choice on the bid request so carriers and suppliers price the same service. Compare the storage, transfer and inspection work the buyer would still need to arrange.')
         ]
       );
       return {
@@ -301,14 +321,51 @@ export function normalizeMarketHubs(pages) {
             link('/restaurant-franchise-furniture-packages/', 'Plan wholesale furniture for multiple restaurant sites')),
           section('Review finishes and use conditions',
             'Identify high-use areas, outdoor exposure and brand finish requirements where they affect design and materials. Provide dimensions or allowances for aisleways, doors and nearby fixed pieces. Confirm each item and its installation needs against the final layout before ordering.',
-            link('/commercial-cabinet-countertop-supply-florida/', 'Coordinate furniture with related commercial cabinet and countertop work'))
+            link('/commercial-cabinet-countertop-supply-florida/', 'Coordinate furniture with related commercial cabinet and countertop work')),
+          section('What a restaurant furniture supplier should include',
+            'Start with a furniture schedule organized by zone, such as dining room, bar, patio and waiting area. Put the product dimensions, seat or top height, upholstery, substrate, finish, quantity, and drawing or sample reference on each line. For barstools, verify the actual bar height and any apron or support below the top before approving seat height. Leave enough detail for someone receiving a carton to know where the item belongs.',
+            'Ask bidders to state which parts of the finished package they provide. A table quote might cover the top and base but leave assembly, floor anchoring and protection after installation to other parties. For booths or banquettes, identify who measures the finished walls and who coordinates electrical outlets, floor fixing and access clearances. If the drawing needs a dimension the site has not confirmed, give that decision an owner and a due date.',
+            'Separate one-site choices from the standard for future locations. A prototype may satisfy the brand’s appearance review, while a finish chip establishes color or a revised shop drawing captures a dimension. Document the purpose of each approval and keep the accepted version beside its item identifier. Request a new approval whenever an alternate changes the feature the first sample was meant to verify.'),
+          section('Minimum order and lead-time questions to put in writing',
+            'Ask for minimum order requirements and timing on the supplier’s itemized quote. A supplier may price a group of tables and chairs together while checking minimums separately for upholstery, a finish or an item. When procurement compares an opening order and a later replacement order, request the applicable minimum and lead time for each. The quote should identify what event starts each stage of the schedule.',
+            specificationTable(['Quote item', 'What to ask the supplier to confirm'], [
+              ['Order minimum', 'Ask whether the minimum applies by item, material, finish, shipment or complete package. List any one-time sample separately.'],
+              ['Sample or mockup', 'Ask when the sample can be reviewed and what happens to timing if the team requests a change.'],
+              ['Production window', 'Record whether the estimate starts at final drawings, material approval, order release or another event.'],
+              ['Freight and receiving', 'Request dispatch and receiving dates separately. Show which party books the carrier and confirms the site appointment.'],
+              ['Later reorders', 'Ask for replacement terms, finish availability, order minimums and the date by which a reorder must be placed.']
+            ]),
+            'Keep the table with the selected bid and carry the answers into the purchase order. Ask the supplier to identify which dates depend on a purchaser decision and which depend on availability after release. If the restaurant opening date moves, recheck storage, delivery appointments and any charges for rescheduling before assuming prices or dates still apply.'),
+          section('Plan receiving around the restaurant opening',
+            'Use the opening calendar to check when the space can receive its furniture. Confirm elevator access, turning room at doors, loading restrictions and whether the floors and walls can be protected. If the project has a temporary receiving address, identify who checks counts and condition there and who arranges the final move. Give the receiver a packing list with location codes so a missing carton can be traced to the correct room.',
+            'List any tasks that must happen before the site takes delivery. Fixed seating may require the installer to check anchorage and the site to confirm finished surfaces. Outdoor tables may require an approved location or a different base. Put delivery, unpacking, assembly, attachment and removal of packaging under a named party so the installer can schedule labor against the scope that will actually arrive.'),
+          section('Restaurant furniture buying FAQ',
+            { type: 'heading', text: 'Can a buyer mix different furniture types in one request?' },
+            'Yes. Use the same room plan for tables, chairs, benches and related items, and list the quantity and approval status of each item separately. Group shared finishes for review and flag any outdoor or fixed furniture that needs a separate specification. Ask which lines can be combined commercially and which have their own supplier conditions.',
+            { type: 'heading', text: 'How should buyers handle accessible dining locations?' },
+            'Give the furniture supplier the approved accessibility layout, including the marked dining locations and the required clearances at table bases. Where ADA sections 226 and 902 apply, at least 5% of dining seating and standing spaces must meet the accessible dining requirements. Ask the project design team to confirm the applicable scope and dispersion before the package is priced.',
+            diningStandard,
+            { type: 'heading', text: 'What should buyers send for a first review?' },
+            'Send the floor plan, item counts, intended materials, the delivery city and the target receiving date. Mark selections that are still under review and include the person who can approve drawings or samples. If the first order will establish a standard for several locations, explain which specifications can repeat and which sites need a separate review.')
         ]
       );
       return {
         ...page, ...restaurantFurnitureMetadata,
-        visibleTitle: 'Restaurant and commercial furniture supply',
+        visibleTitle: 'Restaurant furniture supplier for project orders',
         lead: 'Plan commercial furniture packages around the room, approved materials and handoff. Use project review for restaurants, hospitality and other commercial locations.',
-        articles: [overview, summaryArticle(restaurantRoute), ...page.articles.filter(article => article.id === 'hospitality-ffe')]
+        articles: [
+          overview,
+          summaryArticle(restaurantRoute),
+          overviewArticle(
+            page.articles.find(article => article.id === 'hospitality-ffe'),
+            'Hospitality furniture and FF&E procurement',
+            'Build the furniture scope around the property’s room schedule and brand standards.',
+            [section('Define the room sets and ownership',
+              'For a hospitality buyer, list the furniture in each guest-room and public-area package and separate furniture from equipment or fixtures carried elsewhere. Indicate who approves the brand standard, who coordinates built-in and freestanding furniture, and who confirms dimensions at the property. If an owner’s representative or purchasing agent is involved, include that contact in the review so approvals can be tracked against the right room set.',
+              'For a renovation, identify items to retain and the rooms that can be released together. A sample room can expose clearance or handoff issues before finishes and quantities are repeated. Use the approved room and furniture schedule to confirm delivery, storage and placement by floor or phase. Flag items with project-specific testing or documentation needs before the supplier quotes.',
+              link('/rfq-procurement-resources/', 'Prepare the hospitality furniture RFQ'))]
+          )
+        ]
       };
     }
     return page;

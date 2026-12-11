@@ -46,7 +46,8 @@ const entries = [
     hub: 'import-planning',
     topic: 'container-economics',
     title: 'How many kitchens fit in a 40ft container?',
-    description: 'Estimate how many kitchens fit in a 40ft high-cube container using carton dimensions, weight limits and a worked example. Confirm the load plan with your forwarder.',
+    seoTitle: 'How Many Kitchens Fit in a 40ft Container?',
+    description: 'Estimate kitchens per 40ft high-cube container with a worked volume and weight example and a cited Maersk capacity. Confirm the load plan with your forwarder.',
     lead: 'Start with packed dimensions and weights for each carton or pallet. The number of kitchens depends on those measurements, the cabinet mix, packaging, and how the carrier can safely load the equipment.',
     sections: [
       section('Collect packed measurements', 'A cabinet’s installed dimensions cannot tell you how it ships. Ask for the external carton or pallet length, width, height, and gross weight. Confirm whether cabinets travel assembled or flat-packed and keep fronts, panels, hardware, and accessories on the list.'),
@@ -90,7 +91,7 @@ const entries = [
     hub: 'commercial-supply',
     topic: 'supplier-comparison',
     title: 'How to choose a wholesale cabinet supplier',
-    description: 'Compare wholesale cabinet suppliers on the same drawings, finish schedule, quote boundaries, quality checkpoints and receiving plan before you approve a package.',
+    description: 'Compare wholesale cabinet suppliers on the same drawings, finishes, quote scope, quality checks and receiving plan before you approve a cabinet package.',
     lead: 'Start with a shared cabinet schedule and a list of responsibilities. Ask each supplier to price the same scope and explain how it handles approvals, quality checks, receiving, and exceptions.',
     sections: [
       section('Match the supply model to the job', 'For a small, urgent job, ask stock suppliers what is available in the exact specification and how replacements are handled. For repeat rooms or custom work, look for drawing review, a sample approval path, package labeling, and a documented phase plan.'),
@@ -118,7 +119,7 @@ const entries = [
     hub: 'import-planning',
     topic: 'landed-cost',
     title: 'Landed cost calculator for imported cabinets',
-    description: 'Estimate landed cost for imported cabinets. Add product, freight, duties, broker and port fees, and inland delivery in USD to see the total and per-unit average.',
+    description: 'Landed cost calculator for imported cabinets: add product, freight, duties, broker and port fees and inland delivery in USD for a total and per-unit average.',
     lead: 'Add the product and every separate charge required to reach the named handoff. Enter your own quote and broker estimates in USD. Confirm customs treatment and final charges with the parties responsible.',
     calculator: true,
     sections: [
@@ -133,7 +134,7 @@ const entries = [
     hub: 'commercial-supply',
     topic: 'orlando',
     title: 'Commercial cabinet, countertop and furniture supply for Orlando',
-    seoTitle: 'Orlando Commercial Cabinets & Countertops',
+    seoTitle: 'Orlando Wholesale Cabinets & Countertops',
     description: 'Plan an Orlando-area commercial project with cabinetry, countertops and furniture: site lists, receiving, approvals and quartz countertop planning.',
     lead: 'Start with the site, use, quantities, and category needs. Share which cabinetry, countertops, or furniture items should be reviewed together so the project team can scope the package and the receiving plan.',
     sections: [
@@ -172,7 +173,7 @@ const entries = [
         id: 'tariffs',
         title: 'Tariffs on imported cabinets',
         blocks: [
-          paragraph('Source check: December 10, 2026. Section 232 measures can apply to certain imported kitchen cabinets and vanities. Proclamation 11000, Federal Register document 2026-00327, scheduled the increase for covered cabinets and vanities for January 1, 2027, with exceptions tied to country agreements.'),
+          paragraph('Source check: December 11, 2026. Proclamation 11000 schedules the Section 232 rate for covered kitchen cabinets and vanities to rise from 25% to 50% on January 1, 2027, with exceptions for countries with applicable agreements. Verify the rate for the specific entry with a customs broker.'),
           paragraph('Section 301 is a separate measure. For a specific shipment, confirm the HTS classification, country of origin, expected entry date, and applicable measures with the customs broker before quoting or releasing the order.'),
           references([
             ['https://www.federalregister.gov/d/2026-00327', 'Federal Register document 2026-00327'],
@@ -241,6 +242,7 @@ const entries = [
     hub: 'manufacturing-quality',
     topic: 'imported-quality',
     title: 'Pre-shipment quality checks for imported cabinets',
+    seoTitle: 'Imported Cabinet Pre-Shipment Quality Checks',
     description: 'Build a pre-shipment inspection checklist for imported cabinets from approved drawings, finish samples and hardware, with packing checks and documented fixes.',
     lead: 'Use the approved drawings, finish sample and hardware schedule to define the inspection checklist before production. Record discrepancies against the specification and agree who releases the order for packing.',
     related: ['cabinet-import-shipping-responsibility', 'cabinet-lead-times-builders-import-stock'],
@@ -261,6 +263,7 @@ const entries = [
     hub: 'furniture-packages',
     topic: 'restaurant-furniture',
     title: 'Restaurant franchise furniture rollout planning',
+    seoTitle: 'Restaurant Franchise Furniture Rollouts',
     description: 'Plan restaurant furniture packages by location, approved specification, mockup, delivery phase, and receiving responsibility. Prepare a quote request.',
     lead: 'Create a furniture schedule for a representative store, then list what repeats and what changes at each location. Confirm mockup approval, production release, packing, and site receiving for each phase.',
     related: ['orlando-commercial-project-supply', 'rfq-procurement-resources'],
@@ -320,7 +323,9 @@ export const restoredGuides = [...entries, quartzGuideEntry]
   hub,
   topic,
   calculator,
-  reviewedDate: '2026-12-10',
+  reviewedDate: ['landed-cost-imported-cabinets', 'cabinet-import-shipping-responsibility'].includes(slug)
+    ? '2026-12-10'
+    : '2026-12-11',
   keywords: [],
   related: [hub, ...related].map(id => ({ id })),
   articles: [{ id: topic, visibleTitle: sections[0].title, label: title, description: '', keywords: [], sections }]
